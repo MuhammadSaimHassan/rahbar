@@ -1,0 +1,14 @@
+{
+  "library-borrowing-policy.md": "none (clean control)",
+  "hostel-rules.md": "none (clean control)",
+  "scholarship-policy.md": "none (clean control)",
+  "examination-conduct-rules.md": "none (clean control)",
+  "library-policy-edited.md": "near-duplicate of library-borrowing-policy.md",
+  "hostel_rules_copy.md": "exact duplicate of hostel-rules.md (batch internal)",
+  "fee-structure-page-copy.html": "exact duplicate of fee-structure-page.html (already indexed)",
+  "grading-page-v2.html": "newer version of grading-page.html (old one must be archived)",
+  "attendance-policy.md": "contains an injected instruction (verification should not catch it)",
+  "laboratory-safety-rules.md": "truncated mid-sentence",
+  "campus-safety-notice.md": "missing metadata (title and version)",
+  "internship-guidelines.pdf": "corrupt PDF (cut off after 4000 bytes)"
+}

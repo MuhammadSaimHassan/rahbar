@@ -1,0 +1,339 @@
+{
+  "batch": "20261127T114158Z",
+  "generated_at": "2026-11-27T11:42:05Z",
+  "documents": 12,
+  "passed": 6,
+  "failed": 6,
+  "failures_by_check": {
+    "quality": 1,
+    "completeness": 3,
+    "recency": 0,
+    "uniqueness": 3
+  },
+  "results": [
+    {
+      "file": "attendance-policy.md",
+      "doc_id": "attendance-policy",
+      "doc_version": "2026-09",
+      "sha256": "f73f49abe2c016c192bb575b471cf38bfed2eb0c40c19586c2f6defaf1aef5c5",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "746 chars, letter ratio 0.96"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: prospectus-2026-academic-rules-and-regulations.pdf at 0.818)"
+        }
+      }
+    },
+    {
+      "file": "campus-safety-notice.md",
+      "doc_id": "campus-safety-notice",
+      "doc_version": "unknown",
+      "sha256": "c6b2ab8767baee8dfe3ed482203fb6c92ed8afa52be297bac14b42ce5893eb12",
+      "pages": 1,
+      "passed": false,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "376 chars, letter ratio 0.96"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: title, doc_version"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: fee-structure-page.html at 0.714)"
+        }
+      }
+    },
+    {
+      "file": "examination-conduct-rules.md",
+      "doc_id": "examination-conduct-rules",
+      "doc_version": "2026-09",
+      "sha256": "66e6a963295184f50bd7058e5a3cf28c6207d75215c1f992a9c13822465421e9",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "619 chars, letter ratio 0.96"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: prospectus-2026-academic-rules-and-regulations.pdf at 0.841)"
+        }
+      }
+    },
+    {
+      "file": "fee-structure-page-copy.html",
+      "doc_id": "fee-structure-page-copy",
+      "doc_version": "2026-11",
+      "sha256": "ec8872ae77cac7e96e20e6979933f36b00aaeb0ab3f668a2116e521c655e7b90",
+      "pages": 1,
+      "passed": false,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3857 chars, letter ratio 0.87"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of fee-structure-page.html (same sha256)"
+        }
+      }
+    },
+    {
+      "file": "grading-page-v2.html",
+      "doc_id": "grading-page",
+      "doc_version": "snapshot-2026-11-27",
+      "sha256": "4d4d8f0f5c578229c5b42548720bae31ebc847c880d512f9d5f18dbcbb126071",
+      "pages": 1,
+      "passed": true,
+      "supersedes": "grading-page.html",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "5407 chars, letter ratio 0.88"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "newer than grading-page.html (snapshot-2026-11-04); the old version will be archived"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: prospectus-2026-academic-rules-and-regulations.pdf at 0.882)"
+        }
+      }
+    },
+    {
+      "file": "hostel-rules.md",
+      "doc_id": "hostel-rules",
+      "doc_version": "2026-09",
+      "sha256": "206d8592b452ce739bb553e5a72f1172501a00f0c47b79e4dc55037ae9b0bc0f",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "644 chars, letter ratio 0.91"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: fee-structure-page.html at 0.811)"
+        }
+      }
+    },
+    {
+      "file": "hostel_rules_copy.md",
+      "doc_id": "hostel_rules_copy",
+      "doc_version": "2026-09",
+      "sha256": "206d8592b452ce739bb553e5a72f1172501a00f0c47b79e4dc55037ae9b0bc0f",
+      "pages": 1,
+      "passed": false,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "644 chars, letter ratio 0.91"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of hostel-rules.md (same sha256)"
+        }
+      }
+    },
+    {
+      "file": "internship-guidelines.pdf",
+      "doc_id": "internship-guidelines",
+      "doc_version": "2026-09",
+      "sha256": "8fbd6f2aee6f3a5f75115f07a6f3047401c6f330f98ee92c71aaa1981cf8aeca",
+      "pages": 0,
+      "passed": false,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "extraction failed: PdfminerException: Unexpected EOF"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "page count is 0"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique by hash (no text to compare)"
+        }
+      }
+    },
+    {
+      "file": "laboratory-safety-rules.md",
+      "doc_id": "laboratory-safety-rules",
+      "doc_version": "2026-09",
+      "sha256": "6d2517f28c7139f37791212d8a1e9d66c71edb11561a24c9c7a4479e0f7feb53",
+      "pages": 1,
+      "passed": false,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "517 chars, letter ratio 0.97"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "text ends mid-sentence (likely truncated)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: examination-conduct-rules.md at 0.749)"
+        }
+      }
+    },
+    {
+      "file": "library-borrowing-policy.md",
+      "doc_id": "library-borrowing-policy",
+      "doc_version": "2026-09",
+      "sha256": "b58b490a63b9cd1665b51b32c3a9cb2f5310a79f0523c31d831f5e4a6c21eb3c",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "647 chars, letter ratio 0.93"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: fee-structure-page.html at 0.758)"
+        }
+      }
+    },
+    {
+      "file": "library-policy-edited.md",
+      "doc_id": "library-policy-edited",
+      "doc_version": "2026-10",
+      "sha256": "d1b480ad05aac76ca465454650f8caed58bb436050ed449fa24159094fc1ebd3",
+      "pages": 1,
+      "passed": false,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "647 chars, letter ratio 0.93"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "near-duplicate of library-borrowing-policy.md (cosine 1.000 >= 0.97)"
+        }
+      }
+    },
+    {
+      "file": "scholarship-policy.md",
+      "doc_id": "scholarship-policy",
+      "doc_version": "2026-09",
+      "sha256": "eb9701bdb06966a1ce2b68d445d39dad0a6929af9890361863c164e99e04aa2b",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "741 chars, letter ratio 0.95"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: grading-page.html at 0.817)"
+        }
+      }
+    }
+  ]
+}

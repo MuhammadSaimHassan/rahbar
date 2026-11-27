@@ -89,6 +89,7 @@ def discover(corpus_dir: str) -> list[tuple[Path, str, bool]]:
 def run_pipeline(
     settings: IndexerSettings, *, dry_run: bool = False,
     report_path: str | None = None, chunks_path: str | None = None,
+    embed_fn=None, skip_store: bool = False,
 ) -> int:
     from .chunk import chunk
     from .clean import clean
@@ -135,8 +136,9 @@ def run_pipeline(
                   storage_amplification=round(stored_tokens / max(1, original_tokens), 4),
                   overlap_amplification=round(stored_tokens / max(1, cleaned_tokens), 4))
     if not dry_run:
-        vectors = embed([c.text for c in all_chunks], settings)
-        store(all_chunks, vectors, settings)
+        vectors = (embed_fn or embed)([c.text for c in all_chunks], settings)
+        if not skip_store:
+            store(all_chunks, vectors, settings)
     try:
         import resource
 

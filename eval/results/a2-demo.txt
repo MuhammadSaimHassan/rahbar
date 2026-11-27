@@ -1,0 +1,44 @@
+##### 0. BEFORE
+collection rahbar-v-2dc33aded9e34c978fec978e66a363a0  total chunks 974
+      9  grading-page  [active]
+      8  grading-page  [superseded]
+      3  hostel-rules  [active]
+      3  scholarship-policy  [active]
+orphan chunks: 0
+
+##### 1. CHANGED DOCUMENT: hostel-rules.md, new version (deposit Rs. 15,000 -> Rs. 20,000)
+{"ts": "2026-11-27T12:00:48Z", "logger": "rahbar.indexer", "msg": "verification done", "inbox_files": 1, "passed": 1, "quarantined": 0, "archived": 1}
+  "chunks_total": 977,
+  "chunks_embedded": 1,
+  "chunks_reused": 976,
+collection rahbar-v-fe0af92dd1a34cf6a76b66aa0f11010f  total chunks 977
+      9  grading-page  [active]
+      8  grading-page  [superseded]
+      3  hostel-rules  [active]
+      3  hostel-rules  [superseded]
+      3  scholarship-policy  [active]
+orphan chunks: 0
+
+##### 2. DELETE: scholarship-policy.md
+{"ts": "2026-11-27T12:02:24Z", "logger": "rahbar.indexer", "msg": "deleted document and all its versions", "doc_id": "scholarship-policy"}
+  "chunks_total": 974,
+  "chunks_embedded": 0,
+  "chunks_reused": 974,
+collection rahbar-v-6357f77bfa3748d2a8650abefc01afd5  total chunks 974
+      9  grading-page  [active]
+      8  grading-page  [superseded]
+      3  hostel-rules  [active]
+      3  hostel-rules  [superseded]
+orphan chunks: 0
+
+##### 3. ROLLBACK: restore the archived grading page
+{"ts": "2026-11-27T12:04:00Z", "logger": "rahbar.indexer", "msg": "restored archived version", "file": "grading-page__66a995b4.html"}
+  "chunks_total": 974,
+  "chunks_embedded": 0,
+  "chunks_reused": 974,
+collection rahbar-v-bdaa95d6f84d4ec19b322d2c80e416ec  total chunks 974
+      8  grading-page  [active]
+      9  grading-page  [superseded]
+      3  hostel-rules  [active]
+      3  hostel-rules  [superseded]
+orphan chunks: 0

@@ -1,0 +1,14 @@
+{
+  "batch": "20261127T113612Z",
+  "generated_at": "2026-11-27T11:36:12Z",
+  "documents": 0,
+  "passed": 0,
+  "failed": 0,
+  "failures_by_check": {
+    "quality": 0,
+    "completeness": 0,
+    "recency": 0,
+    "uniqueness": 0
+  },
+  "results": []
+}

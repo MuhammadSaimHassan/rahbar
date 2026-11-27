@@ -1,0 +1,12 @@
+{
+  "run_id": "20261127T112837Z",
+  "inbox_files": 9,
+  "passed": 9,
+  "quarantined": 0,
+  "archived": 0,
+  "lake_documents": 9,
+  "chunks_total": 950,
+  "chunks_embedded": 950,
+  "chunks_reused": 0,
+  "published": true
+}

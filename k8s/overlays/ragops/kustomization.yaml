@@ -1,0 +1,61 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rahbar
+resources:
+  - ../real-query
+  - data-pvc.yaml
+patches:
+  - target: {kind: ConfigMap, name: rahbar-config}
+    patch: |-
+      - op: replace
+        path: /data/OLLAMA_URL
+        value: http://172.30.144.1:11434
+  - target: {kind: NetworkPolicy, name: indexer-to-ollama}
+    patch: |-
+      - op: replace
+        path: /spec/egress/0/to/0/ipBlock/cidr
+        value: 172.30.144.1/32
+  - target: {kind: NetworkPolicy, name: api-to-ollama}
+    patch: |-
+      - op: replace
+        path: /spec/egress/0/to/0/ipBlock/cidr
+        value: 172.30.144.1/32
+  - target: {kind: Job, name: indexer}
+    patch: |-
+      - op: replace
+        path: /spec/suspend
+        value: false
+      - op: replace
+        path: /spec/template/spec/containers/0/command
+        value: [python, -m, pipeline.ingest]
+      - op: replace
+        path: /spec/template/spec/containers/0/args
+        value: [--data, /data, --seed, /corpus]
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value:
+          - {name: OCR_CACHE_DIR, value: /data/state/ocr}
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value: {name: data, mountPath: /data}
+      - op: add
+        path: /spec/template/spec/volumes/-
+        value: {name: data, persistentVolumeClaim: {claimName: rahbar-data}}
+  - target: {kind: CronJob, name: reindex}
+    patch: |-
+      - op: replace
+        path: /spec/jobTemplate/spec/template/spec/containers/0/command
+        value: [python, -m, pipeline.ingest]
+      - op: replace
+        path: /spec/jobTemplate/spec/template/spec/containers/0/args
+        value: [--data, /data, --seed, /corpus]
+      - op: add
+        path: /spec/jobTemplate/spec/template/spec/containers/0/env
+        value:
+          - {name: OCR_CACHE_DIR, value: /data/state/ocr}
+      - op: add
+        path: /spec/jobTemplate/spec/template/spec/containers/0/volumeMounts/-
+        value: {name: data, mountPath: /data}
+      - op: add
+        path: /spec/jobTemplate/spec/template/spec/volumes/-
+        value: {name: data, persistentVolumeClaim: {claimName: rahbar-data}}

@@ -1,0 +1,258 @@
+{
+  "batch": "20261127T112837Z",
+  "generated_at": "2026-11-27T11:30:31Z",
+  "documents": 9,
+  "passed": 9,
+  "failed": 0,
+  "failures_by_check": {
+    "quality": 0,
+    "completeness": 0,
+    "recency": 0,
+    "uniqueness": 0
+  },
+  "results": [
+    {
+      "file": "academic-rules-handbook-jun-2026.pdf",
+      "doc_id": "academic-rules-handbook-jun-2026",
+      "doc_version": "2026-06",
+      "sha256": "4cfee3e191b84aeb9168f17656c7642212ff52b90f2780d028b33c154aa74b62",
+      "pages": 58,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "97363 chars, letter ratio 0.93"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 58 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: - at 0.000)"
+        }
+      }
+    },
+    {
+      "file": "annual-report-2019-20.pdf",
+      "doc_id": "annual-report-2019-20",
+      "doc_version": "2019-20",
+      "sha256": "4d1961e340b13273bb039805ab5fd5e2c7bd0144a5bd5870f2ce4da13becd650",
+      "pages": 33,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "50794 chars, letter ratio 0.89"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 33 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules-handbook-jun-2026.pdf at 0.885)"
+        }
+      }
+    },
+    {
+      "file": "annual-report-2023-24.pdf",
+      "doc_id": "annual-report-2023-24",
+      "doc_version": "2023-24",
+      "sha256": "3c9d89e84af24df4b939f10e32c620a3877b276acea1db52f1aae4098e5c057a",
+      "pages": 85,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "208874 chars, letter ratio 0.90"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 85 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: annual-report-2019-20.pdf at 0.929)"
+        }
+      }
+    },
+    {
+      "file": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "doc_id": "faculty-entrepreneurship-and-technical-start-ups-policy",
+      "doc_version": "2022-05",
+      "sha256": "c2d5c7648d1593daf34d5c0596ede476e8984b0551830cc1690017e6e22f1359",
+      "pages": 8,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "11804 chars, letter ratio 0.95"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 8 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules-handbook-jun-2026.pdf at 0.823)"
+        }
+      }
+    },
+    {
+      "file": "fee-structure-page.html",
+      "doc_id": "fee-structure-page",
+      "doc_version": "snapshot-2026-11-04",
+      "sha256": "ec8872ae77cac7e96e20e6979933f36b00aaeb0ab3f668a2116e521c655e7b90",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3857 chars, letter ratio 0.87"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: annual-report-2023-24.pdf at 0.773)"
+        }
+      }
+    },
+    {
+      "file": "grading-page.html",
+      "doc_id": "grading-page",
+      "doc_version": "snapshot-2026-11-04",
+      "sha256": "66a995b4d8474e914d37bfa14755a5361f47327d5a7314f9b7ec15d9b6176e6e",
+      "pages": 1,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "5100 chars, letter ratio 0.88"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules-handbook-jun-2026.pdf at 0.792)"
+        }
+      }
+    },
+    {
+      "file": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "doc_id": "prospectus-2026-academic-rules-and-regulations",
+      "doc_version": "2026",
+      "sha256": "a7e7f6896a59eb9413c9e8826e6c4c018ebe52045d10cebfcba92ded10a3174a",
+      "pages": 5,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "21040 chars, letter ratio 0.95"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 5 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: grading-page.html at 0.874)"
+        }
+      }
+    },
+    {
+      "file": "student-handbook-jun-2026.pdf",
+      "doc_id": "student-handbook-jun-2026",
+      "doc_version": "2026-06",
+      "sha256": "717eb4b8d37e50185ffe952735c08ef19edd16074d547f10ebd22cf23da67c4d",
+      "pages": 64,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "144437 chars, letter ratio 0.94"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 64 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules-handbook-jun-2026.pdf at 0.927)"
+        }
+      }
+    },
+    {
+      "file": "undergraduate-academic-rules-aug-2023.pdf",
+      "doc_id": "undergraduate-academic-rules-aug-2023",
+      "doc_version": "2023-08",
+      "sha256": "cddfe1f5e9770132e27d686abd1c2e6742ef4732f0c2f431ed514bc1691d2004",
+      "pages": 26,
+      "passed": true,
+      "supersedes": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "31932 chars, letter ratio 0.93"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete, 26 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no earlier version of this document"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules-handbook-jun-2026.pdf at 0.914)"
+        }
+      }
+    }
+  ]
+}
