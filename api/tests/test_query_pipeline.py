@@ -199,7 +199,7 @@ def test_labeled_cache_follow_up_bypasses_standalone_search(monkeypatch: pytest.
     assert queries[0][1] == "2026-06"
     assert headers == {
         "X-Answer-Outcome": "abstained", "X-Index-Generation": GENERATION,
-        "X-Index-Chunks-SHA256": "f" * 64,
+        "X-Index-Chunks-SHA256": "f" * 64, "X-Trace-Id": "-",
     }
 
 

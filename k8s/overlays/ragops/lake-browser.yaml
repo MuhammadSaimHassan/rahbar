@@ -35,6 +35,9 @@ spec:
               drop: [ALL]
           volumeMounts:
             - {name: lake, mountPath: /data/lake}
+            - {name: traces, mountPath: /data/traces, readOnly: true}
       volumes:
         - name: lake
           persistentVolumeClaim: {claimName: lake}
+        - name: traces
+          persistentVolumeClaim: {claimName: traces}

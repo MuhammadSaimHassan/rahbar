@@ -49,6 +49,8 @@ class Settings:
     llm_api_key: str = field(default="", repr=False)   # from the Secret; never log it
 
     log_level: str = "INFO"
+    # Part D: also append every trace record to $TRACE_DIR/traces-<pod>.jsonl ("" = stdout only).
+    trace_dir: str = ""
 
 
 def get_settings() -> Settings:
@@ -73,4 +75,5 @@ def get_settings() -> Settings:
         hosted_base_url=os.environ.get("HOSTED_BASE_URL", ""),
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
         log_level=os.environ.get("LOG_LEVEL", "INFO"),
+        trace_dir=os.environ.get("TRACE_DIR", ""),
     )

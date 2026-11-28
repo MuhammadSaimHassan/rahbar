@@ -40,6 +40,30 @@ restored without re-embedding (`indexer/pipeline/incremental.py`). Every run wri
 `reports/<run>/ingest-report.{json,md}`; committed copies are in
 [eval/results/lake/](eval/results/lake/).
 
+### Part D: observability and traceability
+
+Every `/api/ask` writes one trace record (`api/app/services/trace.py`): trace id, time,
+query, rewritten query, embedding model and digest, collection and index generation,
+retrieved chunks with doc id, version, status and score, filters, post-guardrail order,
+guardrail actions, the exact prompt (messages + sha256), model and parameters, response
+and citations, cache outcome, per-stage latency. It goes to stdout (`kubectl logs`,
+logger `rahbar.trace`) and to `traces-<pod>.jsonl` on the `traces` PVC. The response
+header `X-Trace-Id` returns the id.
+
+| Step | Command |
+| --- | --- |
+| Ask one question (prints the trace id) | `kubectl --context=rahbar -n rahbar port-forward svc/api 8001:8000`, then `python scripts/ask.py "question"` |
+| Copy traces from the volume into `traces/` | `python scripts/trace.py pull` (or `pull --from-logs`) |
+| D2: exact context and prompt for a trace id | `python scripts/trace.py show <trace_id>` |
+| D3: metrics over a time window | `python scripts/trace.py summary --since 2h --out eval/results/trace-summary.json` |
+| One line per trace | `python scripts/trace.py list --since 1d` |
+| Prometheus metrics | `kubectl --context=rahbar -n rahbar port-forward deployment/api 8001:8000`, then open `/metrics` (`rahbar_top1_similarity`, `rahbar_stage_seconds`, `rahbar_answers_total`, `rahbar_injection_flagged_total`, `rahbar_cache_total`) |
+| D4: rail over every live chunk (false positives) | `kubectl ... port-forward svc/chroma 8002:8000`, then `python eval/scan_guardrails.py` |
+
+D4 rails (`api/app/services/guardrails.py`): a retrieved chunk carrying instructions
+aimed at the model is dropped before generation (`drop_passage`); an override attempt
+in the question is flagged. Both are written to the trace and counted.
+
 ```mermaid
 flowchart LR
     Browser --> Ingress

@@ -7,6 +7,7 @@ namespace: rahbar
 resources:
   - ../real-query
   - lake-pvc.yaml
+  - traces-pvc.yaml
   - ingest-cronjob.yaml
   - lake-browser.yaml
 images:
@@ -39,6 +40,20 @@ patches:
       - op: replace
         path: /data/OCR_CACHE_DIR
         value: /data/lake/ocr-cache
+      - op: add
+        path: /data/TRACE_DIR
+        value: /data/traces
+  # Part D: API replicas write trace files to the traces volume.
+  - target:
+      kind: Deployment
+      name: api
+    patch: |-
+      - op: add
+        path: /spec/template/spec/volumes/-
+        value: {name: traces, persistentVolumeClaim: {claimName: traces}}
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value: {name: traces, mountPath: /data/traces}
   # Host Ollama as seen from pods. Docker Desktop (Windows/macOS) routes
   # host.minikube.internal to 192.168.65.254; on Linux use the address from
   # `minikube -p rahbar ssh 'getent hosts host.minikube.internal'`.
