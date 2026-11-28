@@ -121,6 +121,7 @@ def answer_question(
     question: str, retriever: Retriever, provider: LLMProvider, settings: Settings,
     previous_question: str | None = None,
     response_headers: MutableMapping[str, str] | None = None,
+    use_cache: bool = True,
 ) -> tuple[AskResponse, str]:
     trace = tracing.Trace(request_id_var.get(), question, settings)
     follow_up = bool(FOLLOW_UP.search(question))
@@ -165,7 +166,7 @@ def answer_question(
     if answer is None and not eligible:
         answer = ungrounded(ABSTAIN)
     if (answer is None and evidence is not None and isinstance(retriever, ChromaRetriever)
-            and not follow_up and provider.name in {"ollama", "hosted"}):
+            and not follow_up and use_cache and provider.name in {"ollama", "hosted"}):
         with trace.stage("cache"):
             cache = AnswerCache(retriever.redis, settings, evidence, eligible, version, question)
             candidate = cache.get()

@@ -14,6 +14,8 @@ corpus/raw/
 corpus/batches/
 # Local RAGOps data lake used outside the cluster
 .lake/
+# Generated review aid quoting source pages: python eval/make_review_sheet.py
+eval/review/
 
 # Python
 __pycache__/

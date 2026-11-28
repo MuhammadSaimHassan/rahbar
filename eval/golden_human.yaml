@@ -1,0 +1,24 @@
+# Golden questions WRITTEN BY HAND by the group (author: human). Part B needs at least 8.
+# Write them yourselves from the source documents; do not generate them with an AI tool.
+#
+# For each question:
+#   id          h-<initials>-<n>, e.g. hs-1 (Hassan), ss-1 (Saim)
+#   category    answerable | unanswerable | hard
+#   hard_kind   paraphrase | multi_chunk | batch_b   (only for category: hard)
+#   question    the question as a student would type it
+#   expected    1-3 short strings a correct answer must contain (omit for unanswerable)
+#   ground_truth  where the answer is: document file name (as in corpus/raw/_index.json or
+#               corpus/batches/batch-b/_index.json), doc_id, doc_version and physical PDF page(s)
+#               (page 1 for HTML/Markdown). Omit for unanswerable.
+#   written_by  your name
+#
+# Example (delete it and add your own):
+#
+#  - id: hs-1
+#    category: answerable
+#    question: <your question>
+#    expected: ["<a word or number the answer must contain>"]
+#    ground_truth:
+#      - {source: <file name>, doc_id: <doc_id>, doc_version: "<version>", pages: [<page>]}
+#    written_by: <your name>
+questions: []

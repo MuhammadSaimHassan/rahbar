@@ -18,7 +18,8 @@ class OllamaProvider:
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
         settings = self.settings
-        options: dict[str, float | bool] = {"temperature": settings.temperature}
+        options: dict[str, float | bool | int] = {"temperature": settings.temperature,
+                                                  "seed": settings.seed}
         if settings.ollama_use_mmap:
             options["use_mmap"] = True
         response = httpx.post(

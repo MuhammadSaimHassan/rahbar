@@ -43,6 +43,9 @@ patches:
       - op: add
         path: /data/TRACE_DIR
         value: /data/traces
+      - op: add
+        path: /data/LLM_SEED
+        value: "42"
   # Part D: API replicas write trace files to the traces volume.
   - target:
       kind: Deployment

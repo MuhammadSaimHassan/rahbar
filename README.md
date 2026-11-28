@@ -40,6 +40,23 @@ restored without re-embedding (`indexer/pipeline/incremental.py`). Every run wri
 `reports/<run>/ingest-report.{json,md}`; committed copies are in
 [eval/results/lake/](eval/results/lake/).
 
+### Part B: offline testing at three levels
+
+| Step | Command |
+| --- | --- |
+| Build `eval/golden.jsonl` and check its composition | `python eval/build_golden.py --strict` |
+| Review sheet for the synthetic questions | `kubectl ... port-forward svc/chroma 8002:8000`, then `python eval/make_review_sheet.py` (record results in `eval/golden_reviews.yaml`) |
+| **Run the whole suite** (module, component, end-to-end; timestamped result in `eval/results/`) | `kubectl --context=rahbar -n rahbar port-forward svc/api 8001:8000`, then `python eval/suite.py --label baseline` |
+| Retrieval and embedding levels only (about 1 minute) | `python eval/suite.py --label quick --skip-e2e` |
+| Stochasticity: run twice with fixed seeds, then compare | `python eval/compare_runs.py eval/results/<run1>.json eval/results/<run2>.json --out eval/results/stochasticity.md` |
+| Judge vs hand labels (labels in `eval/judge_labels.yaml`) | `python eval/judge_agreement.py eval/results/<run>-judge-sheet.jsonl` |
+
+Golden set sources: `eval/golden.yaml` (A2, labelled synthetic: written with Codex),
+`eval/golden_additions.yaml` (synthetic), `eval/golden_human.yaml` (written by hand by the
+group). Embedding pairs: `eval/embedding_pairs.jsonl`. Generation uses `LLM_SEED`
+(ConfigMap, default 42); the suite sends `X-Cache-Bypass: 1` so repeated runs measure
+generation rather than the answer cache.
+
 ### Part D: observability and traceability
 
 Every `/api/ask` writes one trace record (`api/app/services/trace.py`): trace id, time,
