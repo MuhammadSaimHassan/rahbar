@@ -95,7 +95,12 @@ def main() -> int:
         review = reviews.get(question["id"]) if question["author"] == "synthetic" else None
         question["reviewed_by_human"] = bool(review)
         if review:
-            question["review"] = review
+            fix = review.get("fix") or {}
+            for field in ("question", "expected", "answer_facts", "ground_truth"):
+                if field in fix:
+                    question[f"original_{field}"] = question[field]
+                    question[field] = fix[field]
+            question["review"] = {k: v for k, v in review.items() if k != "fix"}
     ids = [q["id"] for q in questions]
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate question ids")

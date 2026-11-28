@@ -27,7 +27,10 @@ def main() -> int:
     parser.add_argument("--host", default="localhost")
     parser.add_argument("--port", type=int, default=8002)
     parser.add_argument("--collection", default="rahbar")
+    parser.add_argument("--ids", help="comma-separated question ids (default: every synthetic one)")
+    parser.add_argument("--out", type=Path, default=HERE / "review" / "synthetic-review.md")
     args = parser.parse_args()
+    wanted = set(args.ids.split(",")) if args.ids else None
     import chromadb
     from chromadb.config import Settings
 
@@ -39,7 +42,7 @@ def main() -> int:
              "document (corpus/raw or corpus/batches/batch-b). Record the result in",
              "`eval/golden_reviews.yaml`, then run `python eval/build_golden.py`.", ""]
     for q in questions:
-        if q["author"] != "synthetic":
+        if q["author"] != "synthetic" or (wanted and q["id"] not in wanted):
             continue
         lines += [f"## {q['id']} ({q['category']}{', ' + q['hard_kind'] if q.get('hard_kind') else ''})", "",
                   f"**Question:** {q['question']}", ""]
@@ -58,10 +61,10 @@ def main() -> int:
                           "", "```text", text or "(no chunks on this page in the current index)", "```",
                           "", "</details>", ""]
         lines.append("")
-    out = HERE / "review" / "synthetic-review.md"
-    out.parent.mkdir(exist_ok=True)
+    out = args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"written {out.relative_to(HERE.parent)}")
+    print(f"written {out}")
     return 0
 
 
