@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from collections.abc import MutableMapping
 
 import httpx
@@ -142,11 +143,22 @@ def answer_question(
     outcome = "BYPASS"
     try:
         with RETRIEVAL.time(), trace.stage("retrieve"):
-            if isinstance(retriever, ChromaRetriever):
-                evidence = retriever.search(query, settings.top_k, version)
-                passages = evidence.passages
-            else:
-                passages = retriever.retrieve(query, k=settings.top_k)
+            for attempt in range(2):
+                try:
+                    if isinstance(retriever, ChromaRetriever):
+                        evidence = retriever.search(query, settings.top_k, version)
+                        passages = evidence.passages
+                    else:
+                        passages = retriever.retrieve(query, k=settings.top_k)
+                    break
+                except httpx.ConnectError as exc:
+                    # A starved node can drop a DNS lookup or connection for a moment
+                    # (seen in baseline run 1); retry once before falling back.
+                    if attempt:
+                        raise
+                    trace.record["generation"]["errors"].append(
+                        {"stage": "retrieve", "retried": True, "error": f"ConnectError: {str(exc)[:160]}"})
+                    time.sleep(1)
     except (httpx.HTTPError, redis.RedisError, ValueError, TypeError, KeyError, IndexError) as exc:
         FALLBACKS.labels("retrieval").inc()
         trace.record["generation"]["errors"].append({"stage": "retrieve",

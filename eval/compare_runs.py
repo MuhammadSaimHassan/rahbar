@@ -37,14 +37,65 @@ def get(result: dict, section: str, path: str):
     return value
 
 
+def restrict(result: dict, ids: set[str]) -> dict:
+    """Recompute the component and end-to-end summaries over a subset of questions, so two
+    runs over different question sets can be compared on the questions they share."""
+    from statistics import mean
+
+    def avg(values):
+        values = [v for v in values if v is not None]
+        return round(mean(values), 4) if values else None
+
+    def pct(values, q):
+        if not values:
+            return None
+        values = sorted(values)
+        pos = (len(values) - 1) * q
+        lo, hi = int(pos), min(int(pos) + 1, len(values) - 1)
+        return round(values[lo] + (values[hi] - values[lo]) * (pos - lo), 4)
+
+    out = json.loads(json.dumps(result))
+    rows = [r for r in result["component"]["per_question"] if r["id"] in ids and "recall@5" in r]
+    out["component"]["per_question"] = [r for r in result["component"]["per_question"] if r["id"] in ids]
+    for metric in ("recall@3", "recall@5", "mrr", "ndcg@5"):
+        out["component"]["summary"][metric] = avg([r[metric] for r in rows])
+    noisy = [r for r in result["noise"]["per_question"] if r["id"] in ids]
+    for metric in ("recall@3", "recall@5", "mrr", "ndcg@5"):
+        out["noise"][metric] = avg([r[metric] for r in noisy])
+    if result.get("end_to_end"):
+        e2e = [r for r in result["end_to_end"]["per_question"] if r["id"] in ids]
+        answerable = [r for r in e2e if "keyword_correct" in r]
+        judged = [r for r in e2e if r.get("judge", {}).get("supported") is not None]
+        cites = sum(len(r["citations"]) for r in e2e)
+        seconds = [r["seconds"] for r in e2e]
+        out["end_to_end"]["per_question"] = e2e
+        out["end_to_end"]["summary"].update({
+            "faithfulness": avg([1.0 if r["judge"]["supported"] else 0.0 for r in judged]),
+            "abstention_correctness": avg([1.0 if r["abstention_correct"] else 0.0
+                                           for r in e2e if "abstention_correct" in r]),
+            "citation_validity": round(sum(r["valid_citations"] for r in e2e) / cites, 4) if cites else None,
+            "answered_rate": avg([1.0 if r["answered"] else 0.0 for r in answerable]),
+            "keyword_correctness": avg([1.0 if r["keyword_correct"] else 0.0 for r in answerable]),
+            "fallback_rate": avg([1.0 if r["outcome"] == "fallback" else 0.0 for r in e2e]),
+            "latency_s": {"p50": pct(seconds, .5), "p95": pct(seconds, .95)},
+        })
+    out["golden"] = {**result["golden"], "questions": len(ids), "ids": sorted(ids)}
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("first", type=Path)
     parser.add_argument("second", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--shared-only", action="store_true",
+                        help="compare only the questions both runs answered (subset runs)")
     args = parser.parse_args()
     a = json.loads(args.first.read_text(encoding="utf-8"))
     b = json.loads(args.second.read_text(encoding="utf-8"))
+    if args.shared_only:
+        shared = set(a["golden"]["ids"]) & set(b["golden"]["ids"])
+        a, b = restrict(a, shared), restrict(b, shared)
     lines = [f"# {a['run_id']} ({a['label']}) vs {b['run_id']} ({b['label']})", "",
              f"Index: {a['index']} -> {b['index']}",
              f"Golden: {a['golden']['questions']} q ({a['golden']['sha256'][:12]}) -> "

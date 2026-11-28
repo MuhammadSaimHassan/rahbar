@@ -27,14 +27,16 @@ def main() -> int:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--context", default="rahbar")
     parser.add_argument("--suite-args", help="override SUITE_ARGS (e.g. a question subset)")
+    parser.add_argument("--label", help="override LABEL (names the result file)")
     parser.add_argument("--timeout", type=int, default=10800)
     args = parser.parse_args()
     job = yaml.safe_load(args.manifest.read_text(encoding="utf-8"))
     name, namespace = job["metadata"]["name"], job["metadata"].get("namespace", "rahbar")
-    if args.suite_args is not None:
-        for env in job["spec"]["template"]["spec"]["containers"][0]["env"]:
-            if env["name"] == "SUITE_ARGS":
-                env["value"] = args.suite_args
+    for env in job["spec"]["template"]["spec"]["containers"][0]["env"]:
+        if env["name"] == "SUITE_ARGS" and args.suite_args is not None:
+            env["value"] = args.suite_args
+        if env["name"] == "LABEL" and args.label:
+            env["value"] = args.label
     kubectl = ["kubectl", f"--context={args.context}", "-n", namespace]
     subprocess.run([*kubectl, "delete", "job", name, "--ignore-not-found"], check=True)
     subprocess.run([*kubectl, "apply", "-f", "-"], input=json.dumps(job), text=True, check=True)

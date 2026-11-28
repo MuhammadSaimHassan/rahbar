@@ -4,13 +4,14 @@
 #   python eval/build_golden.py --with-e4
 # Written after Batch B was ingested (E3), so the cafeteria and parking questions are answerable.
 questions:
+  # e4-01 and e4-05 replaced: the group's hs-4 (freeze) and hs-1 (admission fee) already cover them.
   - id: e4-01
     category: answerable
-    question: For how many semesters can a student freeze their admission under the June 2026 rules?
-    covers: "semester freeze (q17)"
-    expected: ["2"]
+    question: Do students have to show their NU ID card to enter the library?
+    covers: "library entry (q28)"
+    expected: ["ID card"]
     ground_truth:
-      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "4.18", pages: [22]}
+      - {source: student-handbook-jun-2026.pdf, doc_id: student-handbook-jun-2026, doc_version: "2026-06", section: Library Services and Rules, pages: [30, 31]}
   - id: e4-02
     category: answerable
     question: What is the last date to withdraw from a course under the June 2026 rules?
@@ -34,11 +35,11 @@ questions:
       - {source: grading-page.html, doc_id: grading-page, doc_version: snapshot-2026-11-04, section: Incomplete Course, pages: [1]}
   - id: e4-05
     category: answerable
-    question: How much is the one-time admission fee for a new student?
-    covers: "admission and other fees (q22)"
-    expected: ["30,000"]
+    question: Can an invigilator send a student out of the exam hall for cheating?
+    covers: "cheating in exams (q20)"
+    expected: ["unfair means"]
     ground_truth:
-      - {source: fee-structure-page.html, doc_id: fee-structure-page, doc_version: snapshot-2026-11-04, section: Admission Fee, pages: [1]}
+      - {source: student-handbook-jun-2026.pdf, doc_id: student-handbook-jun-2026, doc_version: "2026-06", section: Examination Rules, pages: [26, 27]}
   - id: e4-06
     category: answerable
     question: Which bachelor students receive a merit scholarship according to the 2019-20 annual report?
