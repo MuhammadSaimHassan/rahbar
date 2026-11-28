@@ -1,0 +1,72 @@
+# Part E4: golden questions added for the topics the live query log showed were uncovered
+# (eval/results/coverage-*-before.md). Drafted with an AI assistant (author: synthetic);
+# ground-truth pages checked against the indexed text. Included only with
+#   python eval/build_golden.py --with-e4
+# Written after Batch B was ingested (E3), so the cafeteria and parking questions are answerable.
+questions:
+  - id: e4-01
+    category: answerable
+    question: For how many semesters can a student freeze their admission under the June 2026 rules?
+    covers: "semester freeze (q17)"
+    expected: ["2"]
+    ground_truth:
+      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "4.18", pages: [22]}
+  - id: e4-02
+    category: answerable
+    question: What is the last date to withdraw from a course under the June 2026 rules?
+    covers: "course withdrawal (q19)"
+    expected: ["makeup"]
+    ground_truth:
+      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "4.25", pages: [23]}
+  - id: e4-03
+    category: answerable
+    question: On the university grading page, how many grade points does a B+ carry in BS programs?
+    covers: "grade points of other letters (q10)"
+    expected: ["3.33"]
+    ground_truth:
+      - {source: grading-page.html, doc_id: grading-page, doc_version: snapshot-2026-11-04, section: Letter Code Interpretation, pages: [1]}
+  - id: e4-04
+    category: answerable
+    question: What does an I grade mean, and is it used in calculating the CGPA?
+    covers: "I/W grades on the transcript (q15)"
+    expected: ["Incomplete"]
+    ground_truth:
+      - {source: grading-page.html, doc_id: grading-page, doc_version: snapshot-2026-11-04, section: Incomplete Course, pages: [1]}
+  - id: e4-05
+    category: answerable
+    question: How much is the one-time admission fee for a new student?
+    covers: "admission and other fees (q22)"
+    expected: ["30,000"]
+    ground_truth:
+      - {source: fee-structure-page.html, doc_id: fee-structure-page, doc_version: snapshot-2026-11-04, section: Admission Fee, pages: [1]}
+  - id: e4-06
+    category: answerable
+    question: Which bachelor students receive a merit scholarship according to the 2019-20 annual report?
+    covers: "scholarships (q26)"
+    expected: ["position holders"]
+    ground_truth:
+      - {source: annual-report-2019-20.pdf, doc_id: annual-report-2019-20, doc_version: 2019-20, section: Financial Support to Students, pages: [31]}
+  - id: e4-07
+    category: hard
+    hard_kind: batch_b
+    question: What time does the main cafeteria close on weekdays?
+    covers: "cafeteria (q34, q35)"
+    expected: ["7:00"]
+    ground_truth:
+      - {source: b11-cafeteria-guidelines.md, doc_id: cafeteria-guidelines, doc_version: "2026-11", section: 1. Opening hours, pages: [1]}
+  - id: e4-08
+    category: hard
+    hard_kind: batch_b
+    question: Where are students allowed to park motorcycles on campus?
+    covers: "parking (q37)"
+    expected: ["shed"]
+    ground_truth:
+      - {source: b10-parking-and-vehicle-rules.md, doc_id: parking-and-vehicle-rules, doc_version: "2026-11", section: 2. Parking areas, pages: [1]}
+  - id: e4-09
+    category: unanswerable
+    question: How much is the university transport fee for one semester?
+    covers: "transport fees (q31)"
+  - id: e4-10
+    category: unanswerable
+    question: On which date is the NU admission entry test held this year?
+    covers: "admission entry test (q38, q39)"

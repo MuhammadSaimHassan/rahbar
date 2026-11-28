@@ -1,0 +1,60 @@
+# Part B suite + release gate against the CANDIDATE Service api-candidate (Part C/F3).
+# Deploy a candidate first (k8s/candidates/*.yaml). If this Job succeeds, the gate passed
+# and the candidate may be released to the live Deployment (k8s/overlays/ragops/api-release.yaml).
+#   kubectl --context=rahbar -n rahbar delete job eval-candidate --ignore-not-found
+#   kubectl --context=rahbar apply -f k8s/eval-candidate-job.yaml
+#   kubectl --context=rahbar -n rahbar logs -f job/eval-candidate
+# The Job writes its result file to the eval-results PVC and FAILS when the gate fails.
+# Thresholds come from the ConfigMap release-gate (/config/gate.yaml).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eval-candidate
+  namespace: rahbar
+  labels: {app: eval}
+spec:
+  backoffLimit: 0                 # a failing gate must fail the Job, not be retried
+  activeDeadlineSeconds: 10800
+  template:
+    metadata:
+      labels: {app: eval}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: eval
+          image: rahbar-eval:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: MODE, value: gate}
+            - {name: API_URL, value: "http://api-candidate:8000"}
+            - {name: LABEL, value: candidate}
+            - {name: OLLAMA_URL, value: "http://host.minikube.internal:11434"}
+            - {name: RESULTS_DIR, value: /results}
+            - {name: THRESHOLDS, value: /config/gate.yaml}
+            - {name: SUITE_ARGS, value: ""}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: gate, mountPath: /config, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: results
+          persistentVolumeClaim: {claimName: eval-results}
+        - name: gate
+          configMap: {name: release-gate}
+        - name: tmp
+          emptyDir: {sizeLimit: 32Mi}

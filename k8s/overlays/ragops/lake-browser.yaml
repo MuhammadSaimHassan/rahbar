@@ -36,7 +36,10 @@ spec:
           volumeMounts:
             - {name: lake, mountPath: /data/lake}
             - {name: traces, mountPath: /data/traces, readOnly: true}
+            - {name: eval-results, mountPath: /data/eval-results}
       volumes:
+        - name: eval-results
+          persistentVolumeClaim: {claimName: eval-results}
         - name: lake
           persistentVolumeClaim: {claimName: lake}
         - name: traces

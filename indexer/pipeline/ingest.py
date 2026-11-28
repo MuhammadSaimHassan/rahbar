@@ -288,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = get_settings()
     run = run_id()
-    lake = Lake(settings.lake_dir)
+    lake = Lake(settings.lake_dir, settings.collection)
     operation = (f"ingest {', '.join(args.inbox)}" if args.inbox else
                  f"delete {args.delete}" if args.delete else
                  f"restore {args.restore}" if args.restore else "audit")

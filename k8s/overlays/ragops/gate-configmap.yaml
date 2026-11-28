@@ -1,0 +1,17 @@
+# Release-gate thresholds (Part C2/F2), mounted at /config/gate.yaml in the eval Jobs.
+# Edit a threshold here (or `kubectl edit configmap release-gate`) and re-run the gate:
+# the decision changes without rebuilding any image. Justification: docs/RELEASE-GATE.md.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: release-gate
+data:
+  gate.yaml: |
+    rules:
+      - {metric: component.summary.recall@5, max_drop_vs_baseline: 0.02}
+      - {metric: component.summary.ndcg@5, max_drop_vs_baseline: 0.05}
+      - {metric: end_to_end.summary.faithfulness, min: 0.5}
+      - {metric: end_to_end.summary.abstention_correctness, min_vs_baseline: 0.0}
+      - {metric: end_to_end.summary.citation_validity, min: 0.95}
+      - {metric: end_to_end.summary.latency_s.p95, max: 240}
+      - {metric: end_to_end.summary.answered_rate, max_drop_vs_baseline: 0.10}

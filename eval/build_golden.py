@@ -79,12 +79,15 @@ def normalise(question: dict, author: str, origin: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--with-e4", action="store_true",
+                        help="include eval/golden_e4.yaml (Part E4, after the coverage gap is found)")
     args = parser.parse_args()
     a2 = yaml.safe_load((HERE / "golden.yaml").read_text(encoding="utf-8"))["questions"]
     questions = [from_a2(q) for q in a2]
     questions += [normalise(q, "synthetic", "golden_additions.yaml") for q in load("golden_additions.yaml")]
     questions += [normalise(q, "human", "golden_human.yaml") for q in load("golden_human.yaml")]
-    questions += [normalise(q, q.get("author", "synthetic"), "golden_e4.yaml") for q in load("golden_e4.yaml")]
+    if args.with_e4:
+        questions += [normalise(q, q.get("author", "synthetic"), "golden_e4.yaml") for q in load("golden_e4.yaml")]
     reviews_path = HERE / "golden_reviews.yaml"
     reviews = (yaml.safe_load(reviews_path.read_text(encoding="utf-8")) or {}).get("reviewed") or {} \
         if reviews_path.exists() else {}

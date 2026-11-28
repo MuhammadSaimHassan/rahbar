@@ -52,6 +52,7 @@ def retrieve(body: RetrieveRequest, request: Request) -> dict:
                  "status": meta.get("status"), **({"text": p.text} if body.include_text else {})}
                 for p, meta in zip(evidence.passages, evidence.metadatas)]
         return {"retrieved": rows, "filters": evidence.where, "collection": evidence.collection,
+                "embed_model": state.settings.embed_model,
                 "generation": evidence.generation, "timings_ms": evidence.timings_ms,
                 "ms": round((time.perf_counter() - started) * 1000, 1)}
     passages = retriever.retrieve(body.question, k=body.k)

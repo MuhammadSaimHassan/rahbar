@@ -57,6 +57,40 @@ group). Embedding pairs: `eval/embedding_pairs.jsonl`. Generation uses `LLM_SEED
 (ConfigMap, default 42); the suite sends `X-Cache-Bypass: 1` so repeated runs measure
 generation rather than the answer cache.
 
+### Part C and F2/F3: change experiment, release gate, controlled release
+
+The change (C1) is **chunk size 400/50 -> 300/50** in its own collection `rahbar-c300`; the
+deliberately bad candidate is the **all-minilm** embedding model (`rahbar-minilm`). The gate
+(C2) thresholds are the ConfigMap `release-gate` (`k8s/overlays/ragops/gate-configmap.yaml`,
+same rules as `eval/gate.yaml`); `eval/gate.py` exits 0 (PASS) or 1 (FAIL).
+
+| Step | Command |
+| --- | --- |
+| Eval image (suite + gate) | `docker build -t rahbar-eval:dev eval` then `minikube -p rahbar image load rahbar-eval:dev` |
+| Build a candidate's collection (ingestion Job, only writer) | `python scripts/ingest_job.py --env CHROMA_COLLECTION=rahbar-c300 --env CHUNK_SIZE=300 --inbox /corpus` |
+| Record the baseline (suite on live api, result promoted on the PVC) | `kubectl --context=rahbar apply -f k8s/eval-baseline-job.yaml` |
+| Deploy a candidate (second Deployment + Service, own collection) | `kubectl --context=rahbar apply -f k8s/candidates/chunk300.yaml` (or `minilm.yaml`) |
+| Run the suite + gate against the candidate (Job fails if the gate fails) | `kubectl --context=rahbar -n rahbar delete job eval-candidate --ignore-not-found; kubectl --context=rahbar apply -f k8s/eval-candidate-job.yaml` |
+| Suite + gate against the live api | `kubectl --context=rahbar apply -f k8s/eval-job.yaml` |
+| Change a threshold, re-apply only the gate (no rebuild) | `kubectl --context=rahbar -n rahbar edit configmap release-gate`, then `kubectl --context=rahbar apply -f k8s/gate-job.yaml` |
+| Gate locally on two result files | `python eval/gate.py <candidate>.json --baseline <baseline>.json` |
+| Release a passed candidate (rolling update, maxUnavailable 0) | set its values in `k8s/overlays/ragops/api-release.yaml`, `kubectl --context=rahbar apply -k k8s/overlays/ragops`, `kubectl --context=rahbar -n rahbar rollout status deployment/api` |
+| Reverse a bad release | `kubectl --context=rahbar -n rahbar rollout undo deployment/api`, then ask a question and `python scripts/trace.py show <id>` (previous collection and embedding version) |
+| Copy results from the PVC | `python scripts/pull_eval_results.py` |
+
+### Part E: drift and coverage
+
+| Step | Command |
+| --- | --- |
+| E1 live query log (42 queries: 28 in-domain, 14 uncovered topics) | `eval/live_queries.jsonl` |
+| E2 coverage vs the golden set (exit 1 below 85% at threshold 0.70) | `python eval/coverage.py --label before` |
+| E3 data drift: ingest Batch B, re-run the suite, compare | `python scripts/ingest_job.py --inbox /corpus-batches/batch-b`, `python eval/suite.py --label after-batch-b`, `python eval/compare_runs.py <baseline>.json <after-batch-b>.json --out eval/results/drift-batch-b.md` |
+| E4 add questions for the uncovered topics, re-check | `python eval/build_golden.py --with-e4`, then `python eval/coverage.py --label after-e4` |
+
+Threshold 0.70: every paraphrase pair in `eval/embedding_pairs.jsonl` scores >= 0.725 and
+every same-domain pair with a different meaning <= 0.579, so 0.70 separates "a reworded
+tested question" from "a different question".
+
 ### Part D: observability and traceability
 
 Every `/api/ask` writes one trace record (`api/app/services/trace.py`): trace id, time,

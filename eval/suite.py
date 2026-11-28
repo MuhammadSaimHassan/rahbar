@@ -343,7 +343,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--api", default="http://localhost:8001")
     parser.add_argument("--ollama", default="http://localhost:11434")
-    parser.add_argument("--embed-model", default="nomic-embed-text")
+    parser.add_argument("--embed-model", help="default: the model the API under test serves")
     parser.add_argument("--judge-model", default="llama3.2:3b")
     parser.add_argument("--golden", type=Path, default=HERE / "golden.jsonl")
     parser.add_argument("--pairs", type=Path, default=HERE / "embedding_pairs.jsonl")
@@ -366,11 +366,13 @@ def main() -> int:
     print(f"run {run} ({args.label}): {len(questions)} golden questions against {args.api}", flush=True)
     started = time.perf_counter()
     probe = client.post("/api/retrieve", json={"question": "probe", "k": 1}).json()
-    index = {"collection": probe.get("collection"), "generation": probe.get("generation")}
+    index = {"collection": probe.get("collection"), "generation": probe.get("generation"),
+             "embed_model": probe.get("embed_model")}
+    embed_model = args.embed_model or probe.get("embed_model") or "nomic-embed-text"
     print("component level (retrieval) ...", flush=True)
     component, noise, texts = component_level(client, questions, args.seed)
     print("module level (embedding) ...", flush=True)
-    module = module_level(Embedder(args.ollama, args.embed_model), load_jsonl(args.pairs), texts[:30])
+    module = module_level(Embedder(args.ollama, embed_model), load_jsonl(args.pairs), texts[:30])
     e2e = None
     if not args.skip_e2e:
         print("end-to-end level (answers) ...", flush=True)

@@ -42,17 +42,20 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         tar.extractall(args.out, filter="data")
-    manifest = json.loads(kubectl(["exec", pod, "--", "cat", "/data/lake/state/manifest.json"],
-                                  args.context, args.namespace))
-    summary = {
-        "documents": {key: {k: v for k, v in rec.items() if k not in {"vector", "chunk_ids"}}
-                      | {"chunks": len(rec["chunk_ids"])}
-                      for key, rec in manifest["documents"].items()},
-        "quarantine": manifest["quarantine"],
-        "history": manifest.get("history", []),
-    }
-    (args.out / "manifest-summary.json").write_text(json.dumps(summary, indent=2) + "\n",
-                                                   encoding="utf-8")
+    names = kubectl(["exec", pod, "--", "ls", "/data/lake/state"], args.context,
+                    args.namespace).decode().split()
+    for name in [n for n in names if n.startswith("manifest") and n.endswith(".json")]:
+        manifest = json.loads(kubectl(["exec", pod, "--", "cat", f"/data/lake/state/{name}"],
+                                      args.context, args.namespace))
+        summary = {
+            "documents": {key: {k: v for k, v in rec.items() if k not in {"vector", "chunk_ids"}}
+                          | {"chunks": len(rec["chunk_ids"])}
+                          for key, rec in manifest["documents"].items()},
+            "quarantine": manifest["quarantine"],
+            "history": manifest.get("history", []),
+        }
+        target = args.out / name.replace("manifest", "manifest-summary", 1)
+        target.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     runs = sorted(p.name for p in (args.out / "reports").iterdir())
     print(f"{len(runs)} run reports in {args.out.relative_to(ROOT)}/reports: {', '.join(runs)}")
     return 0

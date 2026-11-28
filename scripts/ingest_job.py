@@ -39,18 +39,29 @@ def main() -> int:
     parser.add_argument("--cronjob", default="ingest")
     parser.add_argument("--timeout", type=int, default=7200, help="seconds to wait")
     parser.add_argument("--no-wait", action="store_true")
+    parser.add_argument("--env", action="append", default=[], metavar="KEY=VALUE",
+                        help="override a ConfigMap setting for this Job, e.g. a candidate's "
+                             "CHROMA_COLLECTION, CHUNK_SIZE or EMBED_MODEL (repeatable)")
     known, ingest_args = parser.parse_known_args()
     if not ingest_args:
         parser.error("pass ingestion arguments, e.g. --inbox /corpus or --audit")
     ctx, ns = known.context, known.namespace
     cron = json.loads(kubectl(ctx, ns, "get", "cronjob", known.cronjob, "-o", "json"))
     spec = cron["spec"]["jobTemplate"]["spec"]
-    spec["template"]["spec"]["containers"][0]["args"] = ingest_args
+    container = spec["template"]["spec"]["containers"][0]
+    container["args"] = ingest_args
+    overrides = dict(item.split("=", 1) for item in known.env)
+    if overrides:
+        container["env"] = [*container.get("env", []),
+                            *({"name": k, "value": v} for k, v in overrides.items())]
     label = re.sub(r"[^a-z0-9]+", "-", ingest_args[0].lstrip("-").lower())[:12]
+    if "CHROMA_COLLECTION" in overrides:
+        label = re.sub(r"[^a-z0-9]+", "-", overrides["CHROMA_COLLECTION"].lower())[:14] + "-" + label[:6]
     name = f"ingest-{label}-{time.strftime('%m%d-%H%M%S')}"
     job = {"apiVersion": "batch/v1", "kind": "Job",
            "metadata": {"name": name, "labels": {"app": "indexer", "role": "ingest"},
-                        "annotations": {"rahbar/args": " ".join(ingest_args)}},
+                        "annotations": {"rahbar/args": " ".join(ingest_args),
+                                        "rahbar/env": " ".join(known.env)}},
            "spec": spec}
     print(kubectl(ctx, ns, "create", "-f", "-", stdin=json.dumps(job)).strip())
     if known.no_wait:

@@ -30,6 +30,9 @@ class IndexerSettings:
     # planted near-duplicate scores 0.992; 0.95 leaves a margin on both sides.
     near_duplicate_threshold: float = 0.95
     writer_lock_seconds: int = 900
+    # Let the embedding model cut text longer than its context (default: refuse, so no
+    # chunk is silently shortened). Only the deliberately bad all-minilm candidate sets it.
+    embed_truncate: bool = False
 
     def __post_init__(self) -> None:
         if self.chunk_size < 16 or not 0 <= self.chunk_overlap < self.chunk_size:
@@ -60,4 +63,5 @@ def get_settings() -> IndexerSettings:
         lake_dir=os.environ.get("LAKE_DIR", "/data/lake"),
         near_duplicate_threshold=float(os.environ.get("NEAR_DUPLICATE_THRESHOLD", 0.95)),
         writer_lock_seconds=int(os.environ.get("WRITER_LOCK_SECONDS", 900)),
+        embed_truncate=os.environ.get("EMBED_TRUNCATE", "false").lower() == "true",
     )

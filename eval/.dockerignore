@@ -1,0 +1,8 @@
+*
+!suite.py
+!gate.py
+!compare_runs.py
+!eval_job.py
+!golden.jsonl
+!embedding_pairs.jsonl
+!gate.yaml

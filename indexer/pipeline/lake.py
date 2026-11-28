@@ -57,11 +57,19 @@ def run_id() -> str:
 
 
 class Lake:
-    def __init__(self, root: str | Path) -> None:
+    """Files are shared by every collection; each collection (retrieval source) has its own
+    manifest, so a candidate collection built with other settings starts empty (Part C/F3)."""
+
+    def __init__(self, root: str | Path, collection: str = "rahbar") -> None:
         self.root = Path(root)
         for name in ("docs", "archive", "quarantine", "deleted", "reports", "state", "ocr-cache"):
             (self.root / name).mkdir(parents=True, exist_ok=True)
-        self.manifest_path = self.root / "state" / "manifest.json"
+        self.manifest_path = self.root / "state" / f"manifest-{slug(collection)}.json"
+        legacy = self.root / "state" / "manifest.json"
+        if collection == "rahbar" and legacy.exists() and not self.manifest_path.exists():
+            os.replace(legacy, self.manifest_path)  # A3 Part A wrote one shared manifest
+        # The live collection keeps docs/<doc>/<version>; others get docs/<collection>/...
+        self.prefix = Path() if collection == "rahbar" else Path(slug(collection))
 
     # -- manifest -------------------------------------------------------------------
     def load(self) -> dict[str, Any]:
@@ -82,7 +90,7 @@ class Lake:
     # -- files ----------------------------------------------------------------------
     def place(self, area: str, doc_id: str, version: str, source: Path) -> str:
         """Copy an inbox file into docs/ or archive/; return its lake-relative path."""
-        target = self.root / area / slug(doc_id) / slug(version) / source.name
+        target = self.root / area / self.prefix / slug(doc_id) / slug(version) / source.name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
         return target.relative_to(self.root).as_posix()
@@ -90,7 +98,7 @@ class Lake:
     def move(self, relative: str, area: str, doc_id: str, version: str) -> str:
         """Move a lake file between docs/ and archive/ (archive or restore)."""
         current = self.root / relative
-        target = self.root / area / slug(doc_id) / slug(version) / current.name
+        target = self.root / area / self.prefix / slug(doc_id) / slug(version) / current.name
         target.parent.mkdir(parents=True, exist_ok=True)
         if current.exists():
             shutil.move(str(current), target)
