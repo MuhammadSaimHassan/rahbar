@@ -1,0 +1,330 @@
+{
+  "run_id": "20261128T110224Z",
+  "operation": "ingest /corpus-batches/batch-b",
+  "collection": "rahbar",
+  "embed_model": "nomic-embed-text",
+  "chunk_size": 400,
+  "chunk_overlap": 50,
+  "near_duplicate_threshold": 0.95,
+  "generation": null,
+  "stats": {
+    "files_seen": 12,
+    "unchanged": 5,
+    "accepted": 0,
+    "archived": 0,
+    "quarantined": 0,
+    "previously_quarantined": 7,
+    "replaced": 0,
+    "superseded_now": 0,
+    "deleted_documents": 0,
+    "restored": 0,
+    "chunks_embedded": 0,
+    "chunks_deleted": 0,
+    "chunks_status_changed": 0
+  },
+  "verification": [
+    {
+      "file": "b01-grading-policy-mirror.html",
+      "doc_key": "grading-policy-mirror@2026-11",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3942 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of grading-policy-mirror"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of grading-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      }
+    },
+    {
+      "file": "b02-fees-2026-copy.html",
+      "doc_key": "fees-shared-copy@2026-11",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3059 chars, 100% clean, 99% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of fees-shared-copy"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of fee-structure-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      }
+    },
+    {
+      "file": "b03-academic-rules-summary.md",
+      "doc_key": "academic-rules-summary@2026-09",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "17521 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-09, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of academic-rules-summary"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "near-duplicate of prospectus-2026-academic-rules-and-regulations@2026 (cosine 0.992 >= 0.95)"
+        }
+      }
+    },
+    {
+      "file": "b04-start-ups-policy.pdf",
+      "doc_key": "start-ups-policy-reupload@2022-05",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "extraction failed: PdfminerException: Unexpected EOF"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: page count; truncated: 1,549,123 bytes on disk, 3,872,809 declared; truncated: PDF has no %%EOF trailer"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of start-ups-policy-reupload"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      }
+    },
+    {
+      "file": "b05-hostel-rules.md",
+      "doc_key": "hostel-rules@unversioned",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "989 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: source, doc_version"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "not compared: document has no version"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest academic-rules-undergrad@2026-06 at 0.754"
+        }
+      }
+    },
+    {
+      "file": "b06-grading-page-2026-12.html",
+      "doc_key": "grading-page@snapshot-2026-12-01",
+      "action": "unchanged",
+      "checks": {},
+      "status": "active"
+    },
+    {
+      "file": "b07-library-services.md",
+      "doc_key": "library-services@2026-10",
+      "action": "unchanged",
+      "checks": {},
+      "status": "active"
+    },
+    {
+      "file": "b08-scanned-circular.txt",
+      "doc_key": "scanned-circular@2026-10",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "garbled: only 84% normal characters"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-10, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of scanned-circular"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      }
+    },
+    {
+      "file": "b09-empty-notice.md",
+      "doc_key": "empty-notice@2026-11",
+      "action": "unchanged (quarantined earlier)",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "empty: 68 characters of text"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of empty-notice"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      }
+    },
+    {
+      "file": "b10-parking-and-vehicle-rules.md",
+      "doc_key": "parking-and-vehicle-rules@2026-11",
+      "action": "unchanged",
+      "checks": {},
+      "status": "active"
+    },
+    {
+      "file": "b11-cafeteria-guidelines.md",
+      "doc_key": "cafeteria-guidelines@2026-11",
+      "action": "unchanged",
+      "checks": {},
+      "status": "active"
+    },
+    {
+      "file": "b12-sports-complex-rules.md",
+      "doc_key": "sports-complex-rules@2026-11",
+      "action": "unchanged",
+      "checks": {},
+      "status": "active"
+    }
+  ],
+  "events": [],
+  "audit": {
+    "documents": [
+      {
+        "doc_key": "academic-rules-undergrad@2023-08",
+        "manifest_status": "archived",
+        "chunks_in_store": 127,
+        "chunks_in_manifest": 127,
+        "store_status": "archived=127"
+      },
+      {
+        "doc_key": "academic-rules-undergrad@2026-06",
+        "manifest_status": "active",
+        "chunks_in_store": 291,
+        "chunks_in_manifest": 291,
+        "store_status": "active=291"
+      },
+      {
+        "doc_key": "annual-report-2019-20@2019-20",
+        "manifest_status": "active",
+        "chunks_in_store": 44,
+        "chunks_in_manifest": 44,
+        "store_status": "active=44"
+      },
+      {
+        "doc_key": "annual-report-2023-24@2023-24",
+        "manifest_status": "active",
+        "chunks_in_store": 314,
+        "chunks_in_manifest": 314,
+        "store_status": "active=314"
+      },
+      {
+        "doc_key": "cafeteria-guidelines@2026-11",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "faculty-entrepreneurship-and-technical-start-ups-policy@2022-05",
+        "manifest_status": "active",
+        "chunks_in_store": 21,
+        "chunks_in_manifest": 21,
+        "store_status": "active=21"
+      },
+      {
+        "doc_key": "fee-structure-page@snapshot-2026-11-04",
+        "manifest_status": "active",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "active=8"
+      },
+      {
+        "doc_key": "grading-page@snapshot-2026-11-04",
+        "manifest_status": "archived",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "archived=8"
+      },
+      {
+        "doc_key": "grading-page@snapshot-2026-12-01",
+        "manifest_status": "active",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "active=8"
+      },
+      {
+        "doc_key": "library-services@2026-10",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "parking-and-vehicle-rules@2026-11",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "prospectus-2026-academic-rules-and-regulations@2026",
+        "manifest_status": "active",
+        "chunks_in_store": 15,
+        "chunks_in_manifest": 15,
+        "store_status": "active=15"
+      },
+      {
+        "doc_key": "sports-complex-rules@2026-11",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "student-handbook-jun-2026@2026-06",
+        "manifest_status": "active",
+        "chunks_in_store": 122,
+        "chunks_in_manifest": 122,
+        "store_status": "active=122"
+      }
+    ],
+    "orphans": [],
+    "mismatched": [],
+    "collection_count": 982
+  },
+  "seconds": 2.6
+}

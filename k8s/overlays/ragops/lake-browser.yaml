@@ -1,0 +1,40 @@
+# A tiny read/write window onto the lake PVC: copy an unseen batch into the inbox
+# (kubectl cp ./batch rahbar/<pod>:/data/lake/inbox/) and read reports. It has no
+# network access (default-deny) and no credentials; it never talks to the vector store.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lake-browser
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: lake-browser}
+  template:
+    metadata:
+      labels: {app: lake-browser}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: shell
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          command: [sh, -c, "mkdir -p /data/lake/inbox && exec sleep infinity"]
+          resources:
+            requests: {cpu: 5m, memory: 8Mi}
+            limits: {cpu: 50m, memory: 32Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - {name: lake, mountPath: /data/lake}
+      volumes:
+        - name: lake
+          persistentVolumeClaim: {claimName: lake}

@@ -1,0 +1,11 @@
+# The RAGOps data lake: accepted documents, archived versions, quarantine, reports,
+# the manifest and the OCR cache. Survives Job and Pod restarts (Part F1).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lake
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi

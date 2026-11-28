@@ -10,6 +10,10 @@ kubeconfig
 
 # Corpus files you did not write: commit corpus/MANIFEST.md and corpus/fetch.py instead
 corpus/raw/
+# Batch B is generated from corpus/raw by corpus/make_batch_b.py
+corpus/batches/
+# Local RAGOps data lake used outside the cluster
+.lake/
 
 # Python
 __pycache__/

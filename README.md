@@ -12,6 +12,34 @@ actual state when workflows are published; it is not evidence of a completed hos
 run. Docker Hub setup, protected-branch evidence and hosted CD remain pending.
 See [submission status](docs/SUBMISSION.md) for the remaining acceptance work.
 
+## Assignment 3: RAGOps layer
+
+Cluster setup from a fresh checkout: [k8s/README.md](k8s/README.md) (overlay `k8s/overlays/ragops`).
+Commands run from the repository root; `python` is the project venv (`.venv`).
+
+### Part A: data management (verify and update)
+
+| Step | Command |
+| --- | --- |
+| Build Batch B (12 documents, planted problems) | `python corpus/make_batch_b.py` |
+| Calibrate quality and near-duplicate thresholds | `python eval/calibrate_verification.py` |
+| Ingest batch A with verification (Job) | `python scripts/ingest_job.py --inbox /corpus` |
+| Re-run on the unchanged corpus: 0 chunks embedded | `python scripts/ingest_job.py --inbox /corpus` |
+| Ingest batch B | `python scripts/ingest_job.py --inbox /corpus-batches/batch-b` |
+| Changed document replaces only its chunks | `kubectl cp` `corpus/demo/changed-parking/*` into the `lake-browser` Pod's `/data/lake/inbox/`, then `python scripts/ingest_job.py --inbox /data/lake/inbox` |
+| Delete a document; count by doc id proves no orphans | `python scripts/ingest_job.py --delete sports-complex-rules` |
+| Roll back to an archived version, and forward again | `python scripts/ingest_job.py --restore grading-page@snapshot-2026-11-04` |
+| Chunk counts per document only | `python scripts/ingest_job.py --audit` |
+| Copy run reports into `eval/results/lake/` | `python scripts/pull_lake_reports.py` |
+
+The verification stage (`indexer/pipeline/verify.py`) runs after extraction and before
+chunking: quality, completeness, recency and uniqueness, each pass/fail with a reason.
+Failures are copied to `quarantine/` on the lake PVC and never indexed; a superseded
+version is indexed but archived (`superseded=true`, excluded from retrieval) and can be
+restored without re-embedding (`indexer/pipeline/incremental.py`). Every run writes
+`reports/<run>/ingest-report.{json,md}`; committed copies are in
+[eval/results/lake/](eval/results/lake/).
+
 ```mermaid
 flowchart LR
     Browser --> Ingress

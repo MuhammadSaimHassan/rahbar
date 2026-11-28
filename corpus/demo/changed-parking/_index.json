@@ -1,0 +1,13 @@
+[
+    {
+        "url":  "https://example.test/parking-and-vehicle-rules",
+        "name":  "Campus Parking and Vehicle Rules (synthetic)",
+        "planted":  "changed content, same version (adds section 6)",
+        "doc_version":  "2026-11",
+        "doc_id":  "parking-and-vehicle-rules",
+        "synthetic":  true,
+        "sha256":  "be8121a245da1fe15cb72cc41526c30da9ebfc6ba8d2e13d9a0f537dea608c2d",
+        "bytes":  2009,
+        "file":  "b10-parking-and-vehicle-rules.md"
+    }
+]

@@ -3,3 +3,5 @@
 !raw/*.pdf
 !raw/*.html
 !raw/_index.json
+!batches/
+!batches/**

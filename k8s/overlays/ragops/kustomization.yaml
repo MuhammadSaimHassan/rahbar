@@ -1,0 +1,45 @@
+# Assignment 3 (RAGOps): the real-query deployment plus the data lake and the
+# verifying, incremental ingestion Job as the ONLY writer to the vector store.
+#   kubectl --context=rahbar apply -k k8s/overlays/ragops
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rahbar
+resources:
+  - ../real-query
+  - lake-pvc.yaml
+  - ingest-cronjob.yaml
+  - lake-browser.yaml
+images:
+  - name: rahbar-indexer
+    newTag: corpus-ragops
+patches:
+  # The A2 blue/green full-rebuild writers are replaced by the ingestion CronJob/Jobs.
+  - patch: |-
+      $patch: delete
+      apiVersion: batch/v1
+      kind: Job
+      metadata:
+        name: indexer
+  - patch: |-
+      $patch: delete
+      apiVersion: batch/v1
+      kind: CronJob
+      metadata:
+        name: reindex
+  - target:
+      kind: ConfigMap
+      name: rahbar-config
+    patch: |-
+      - op: add
+        path: /data/LAKE_DIR
+        value: /data/lake
+      - op: add
+        path: /data/NEAR_DUPLICATE_THRESHOLD
+        value: "0.95"
+      - op: replace
+        path: /data/OCR_CACHE_DIR
+        value: /data/lake/ocr-cache
+  # Host Ollama as seen from pods. Docker Desktop (Windows/macOS) routes
+  # host.minikube.internal to 192.168.65.254; on Linux use the address from
+  # `minikube -p rahbar ssh 'getent hosts host.minikube.internal'`.
+  - path: ollama-host.yaml

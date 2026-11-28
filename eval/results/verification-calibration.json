@@ -1,0 +1,1083 @@
+{
+  "embed_model": "nomic-embed-text",
+  "documents": [
+    {
+      "batch": "A",
+      "file": "academic-rules-handbook-jun-2026.pdf",
+      "doc_id": "academic-rules-undergrad",
+      "error": null,
+      "characters": 78035,
+      "clean_ratio": 0.9992,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.069
+    },
+    {
+      "batch": "A",
+      "file": "annual-report-2019-20.pdf",
+      "doc_id": "annual-report-2019-20",
+      "error": null,
+      "characters": 42625,
+      "clean_ratio": 0.9981,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.9993,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "A",
+      "file": "annual-report-2023-24.pdf",
+      "doc_id": "annual-report-2023-24",
+      "error": null,
+      "characters": 172024,
+      "clean_ratio": 0.9987,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.9985,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "A",
+      "file": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "doc_id": "faculty-entrepreneurship-and-technical-start-ups-policy",
+      "error": null,
+      "characters": 0,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.0,
+      "empty_page_ratio": 1.0
+    },
+    {
+      "batch": "A",
+      "file": "fee-structure-page.html",
+      "doc_id": "fee-structure-page",
+      "error": null,
+      "characters": 3059,
+      "clean_ratio": 0.9992,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.9939,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "A",
+      "file": "grading-page.html",
+      "doc_id": "grading-page",
+      "error": null,
+      "characters": 3942,
+      "clean_ratio": 0.999,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "A",
+      "file": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "doc_id": "prospectus-2026-academic-rules-and-regulations",
+      "error": null,
+      "characters": 17499,
+      "clean_ratio": 0.9998,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "A",
+      "file": "student-handbook-jun-2026.pdf",
+      "doc_id": "student-handbook-jun-2026",
+      "error": null,
+      "characters": 117770,
+      "clean_ratio": 0.9975,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.9998,
+      "empty_page_ratio": 0.0625
+    },
+    {
+      "batch": "A",
+      "file": "undergraduate-academic-rules-aug-2023.pdf",
+      "doc_id": "academic-rules-undergrad",
+      "error": null,
+      "characters": 201,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.9231
+    },
+    {
+      "batch": "B",
+      "file": "b01-grading-policy-mirror.html",
+      "doc_id": "grading-policy-mirror",
+      "error": null,
+      "characters": 3942,
+      "clean_ratio": 0.999,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b02-fees-2026-copy.html",
+      "doc_id": "fees-shared-copy",
+      "error": null,
+      "characters": 3059,
+      "clean_ratio": 0.9992,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.9939,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b03-academic-rules-summary.md",
+      "doc_id": "academic-rules-summary",
+      "error": null,
+      "characters": 17521,
+      "clean_ratio": 0.9998,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b04-start-ups-policy.pdf",
+      "doc_id": "start-ups-policy-reupload",
+      "error": "PdfminerException",
+      "characters": 0,
+      "clean_ratio": 0.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 0.0,
+      "empty_page_ratio": 1.0
+    },
+    {
+      "batch": "B",
+      "file": "b05-hostel-rules.md",
+      "doc_id": "hostel-rules",
+      "error": null,
+      "characters": 989,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b06-grading-page-2026-12.html",
+      "doc_id": "grading-page",
+      "error": null,
+      "characters": 4054,
+      "clean_ratio": 0.999,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b07-library-services.md",
+      "doc_id": "library-services",
+      "error": null,
+      "characters": 1185,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b08-scanned-circular.txt",
+      "doc_id": "scanned-circular",
+      "error": null,
+      "characters": 1119,
+      "clean_ratio": 0.8404,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b09-empty-notice.md",
+      "doc_id": "empty-notice",
+      "error": null,
+      "characters": 68,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b10-parking-and-vehicle-rules.md",
+      "doc_id": "parking-and-vehicle-rules",
+      "error": null,
+      "characters": 1445,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b11-cafeteria-guidelines.md",
+      "doc_id": "cafeteria-guidelines",
+      "error": null,
+      "characters": 1119,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    },
+    {
+      "batch": "B",
+      "file": "b12-sports-complex-rules.md",
+      "doc_id": "sports-complex-rules",
+      "error": null,
+      "characters": 1178,
+      "clean_ratio": 1.0,
+      "mojibake_ratio": 0.0,
+      "wordlike_ratio": 1.0,
+      "empty_page_ratio": 0.0
+    }
+  ],
+  "pairs": [
+    {
+      "a": "fee-structure-page.html",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 1.0
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 1.0
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.9915
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.9864
+    },
+    {
+      "a": "grading-page.html",
+      "b": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "cosine": 0.9157
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.9157
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "annual-report-2023-24.pdf",
+      "cosine": 0.9138
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.9127
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.9127
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.9098
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.9076
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "student-handbook-jun-2026.pdf",
+      "cosine": 0.8926
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.8882
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "cosine": 0.8873
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "student-handbook-jun-2026.pdf",
+      "cosine": 0.8626
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "student-handbook-jun-2026.pdf",
+      "cosine": 0.8498
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.841
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.8396
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "grading-page.html",
+      "cosine": 0.8395
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.8395
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "undergraduate-academic-rules-aug-2023.pdf",
+      "cosine": 0.8356
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.8309
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "student-handbook-jun-2026.pdf",
+      "cosine": 0.8294
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.8211
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b07-library-services.md",
+      "cosine": 0.8164
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "annual-report-2019-20.pdf",
+      "cosine": 0.8141
+    },
+    {
+      "a": "b07-library-services.md",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.8134
+    },
+    {
+      "a": "b11-cafeteria-guidelines.md",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.8125
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "undergraduate-academic-rules-aug-2023.pdf",
+      "cosine": 0.8108
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "annual-report-2023-24.pdf",
+      "cosine": 0.8085
+    },
+    {
+      "a": "b07-library-services.md",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.8016
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.7965
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.7965
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "cosine": 0.7957
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7957
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.7915
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b07-library-services.md",
+      "cosine": 0.7913
+    },
+    {
+      "a": "grading-page.html",
+      "b": "student-handbook-jun-2026.pdf",
+      "cosine": 0.7865
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.7865
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "fee-structure-page.html",
+      "cosine": 0.7794
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7794
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "fee-structure-page.html",
+      "cosine": 0.7705
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7705
+    },
+    {
+      "a": "b10-parking-and-vehicle-rules.md",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7679
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7656
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.7643
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.7643
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7638
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b07-library-services.md",
+      "cosine": 0.7634
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b07-library-services.md",
+      "cosine": 0.7634
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "student-handbook-jun-2026.pdf",
+      "cosine": 0.7631
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7631
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.763
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.7623
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "cosine": 0.7622
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.7612
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "cosine": 0.7603
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7571
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7571
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.757
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7564
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "grading-page.html",
+      "cosine": 0.7553
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.7553
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7553
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7553
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "fee-structure-page.html",
+      "cosine": 0.7546
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.7546
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.7534
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b07-library-services.md",
+      "cosine": 0.753
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7476
+    },
+    {
+      "a": "b07-library-services.md",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7473
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b07-library-services.md",
+      "cosine": 0.7466
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b07-library-services.md",
+      "cosine": 0.7464
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7448
+    },
+    {
+      "a": "b06-grading-page-2026-12.html",
+      "b": "b07-library-services.md",
+      "cosine": 0.7442
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.7403
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7391
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7391
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7389
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7382
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.7364
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.7364
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "undergraduate-academic-rules-aug-2023.pdf",
+      "cosine": 0.736
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.7358
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.7346
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.7345
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.7345
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "grading-page.html",
+      "cosine": 0.7339
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.7339
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.729
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b07-library-services.md",
+      "cosine": 0.7278
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.7265
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7258
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b03-academic-rules-summary.md",
+      "cosine": 0.7252
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.724
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "undergraduate-academic-rules-aug-2023.pdf",
+      "cosine": 0.7231
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "grading-page.html",
+      "cosine": 0.7224
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.7224
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.7206
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.7174
+    },
+    {
+      "a": "b06-grading-page-2026-12.html",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.7164
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.7134
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.7102
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "undergraduate-academic-rules-aug-2023.pdf",
+      "cosine": 0.709
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b02-fees-2026-copy.html",
+      "cosine": 0.709
+    },
+    {
+      "a": "b06-grading-page-2026-12.html",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.7063
+    },
+    {
+      "a": "b06-grading-page-2026-12.html",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.705
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.7045
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.7038
+    },
+    {
+      "a": "b10-parking-and-vehicle-rules.md",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.7027
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b07-library-services.md",
+      "cosine": 0.6973
+    },
+    {
+      "a": "b06-grading-page-2026-12.html",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.6956
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b07-library-services.md",
+      "cosine": 0.6942
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b07-library-services.md",
+      "cosine": 0.6942
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.6941
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.6941
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.689
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.689
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b06-grading-page-2026-12.html",
+      "cosine": 0.6859
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6838
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6838
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6835
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.6828
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.6828
+    },
+    {
+      "a": "grading-page.html",
+      "b": "undergraduate-academic-rules-aug-2023.pdf",
+      "cosine": 0.6827
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b01-grading-policy-mirror.html",
+      "cosine": 0.6827
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.6811
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.681
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.68
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6737
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.6695
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.6695
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.668
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6546
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b05-hostel-rules.md",
+      "cosine": 0.654
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.6518
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.6472
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.6472
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6372
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b07-library-services.md",
+      "cosine": 0.6367
+    },
+    {
+      "a": "b06-grading-page-2026-12.html",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6359
+    },
+    {
+      "a": "academic-rules-handbook-jun-2026.pdf",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6358
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.6358
+    },
+    {
+      "a": "b08-scanned-circular.txt",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6293
+    },
+    {
+      "a": "b03-academic-rules-summary.md",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6271
+    },
+    {
+      "a": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6257
+    },
+    {
+      "a": "student-handbook-jun-2026.pdf",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.625
+    },
+    {
+      "a": "grading-page.html",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6159
+    },
+    {
+      "a": "b01-grading-policy-mirror.html",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6159
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6067
+    },
+    {
+      "a": "b07-library-services.md",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.6034
+    },
+    {
+      "a": "b07-library-services.md",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6021
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.6019
+    },
+    {
+      "a": "annual-report-2019-20.pdf",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.5974
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.5971
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.5971
+    },
+    {
+      "a": "b08-scanned-circular.txt",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.5959
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.5951
+    },
+    {
+      "a": "b08-scanned-circular.txt",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.5875
+    },
+    {
+      "a": "annual-report-2023-24.pdf",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.5795
+    },
+    {
+      "a": "b05-hostel-rules.md",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.5733
+    },
+    {
+      "a": "b08-scanned-circular.txt",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.5717
+    },
+    {
+      "a": "b09-empty-notice.md",
+      "b": "b10-parking-and-vehicle-rules.md",
+      "cosine": 0.5709
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b08-scanned-circular.txt",
+      "cosine": 0.5621
+    },
+    {
+      "a": "b09-empty-notice.md",
+      "b": "b12-sports-complex-rules.md",
+      "cosine": 0.5447
+    },
+    {
+      "a": "fee-structure-page.html",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.5443
+    },
+    {
+      "a": "b02-fees-2026-copy.html",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.5443
+    },
+    {
+      "a": "b09-empty-notice.md",
+      "b": "b11-cafeteria-guidelines.md",
+      "cosine": 0.5327
+    },
+    {
+      "a": "undergraduate-academic-rules-aug-2023.pdf",
+      "b": "b09-empty-notice.md",
+      "cosine": 0.5304
+    }
+  ]
+}

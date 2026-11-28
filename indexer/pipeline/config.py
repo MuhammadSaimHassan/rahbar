@@ -23,6 +23,13 @@ class IndexerSettings:
     redis_url: str = "redis://redis:6379/0"
     ocr_enabled: bool = True
     ocr_cache_dir: str | None = None
+    # RAGOps data lake (Assignment 3, Part A): docs, archive, quarantine, reports, manifest.
+    lake_dir: str = "/data/lake"
+    # Cosine of two documents' vectors at or above which they are near-duplicates. Measured
+    # (eval/results/verification-calibration.json): distinct documents peak at 0.916, the
+    # planted near-duplicate scores 0.992; 0.95 leaves a margin on both sides.
+    near_duplicate_threshold: float = 0.95
+    writer_lock_seconds: int = 900
 
     def __post_init__(self) -> None:
         if self.chunk_size < 16 or not 0 <= self.chunk_overlap < self.chunk_size:
@@ -50,4 +57,7 @@ def get_settings() -> IndexerSettings:
         redis_url=os.environ.get("REDIS_URL", "redis://redis:6379/0"),
         ocr_enabled=os.environ.get("OCR_ENABLED", "true").lower() == "true",
         ocr_cache_dir=os.environ.get("OCR_CACHE_DIR") or None,
+        lake_dir=os.environ.get("LAKE_DIR", "/data/lake"),
+        near_duplicate_threshold=float(os.environ.get("NEAR_DUPLICATE_THRESHOLD", 0.95)),
+        writer_lock_seconds=int(os.environ.get("WRITER_LOCK_SECONDS", 900)),
     )

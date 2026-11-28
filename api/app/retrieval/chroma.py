@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from dataclasses import dataclass
@@ -63,11 +64,14 @@ class ChromaRetriever:
             response.raise_for_status()
             collection = response.json()
             metadata = collection["metadata"]
-            if (metadata.get("embed_model"), metadata.get("dimension"),
-                metadata.get("generation")) != (
+            incremental = metadata.get("mode") == "incremental"
+            generation = active.generation if incremental else metadata.get("generation")
+            if (metadata.get("embed_model"), metadata.get("dimension"), generation) != (
                 settings.embed_model, settings.embed_dimension, active.generation,
             ):
                 raise ValueError("Index metadata does not match the active catalog and embedding pin")
+            chunks_sha256 = (json.loads(raw).get("chunks_sha256") if incremental
+                             else metadata.get("chunks_sha256"))
             vector = self.embed(question)
             where: dict[str, str | bool] = (
                 {"doc_version": version} if version else {"superseded": False}
@@ -89,7 +93,7 @@ class ChromaRetriever:
                 result["distances"][0], strict=True,
             )
         ]
-        return Evidence(passages, vector, active.generation, metadata.get("chunks_sha256"))
+        return Evidence(passages, vector, active.generation, chunks_sha256)
 
     def embed(self, question: str) -> list[float]:
         settings = self.settings
