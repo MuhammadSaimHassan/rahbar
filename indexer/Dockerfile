@@ -8,6 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ANONYMIZED_TELEMETRY=False
 
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install --no-install-recommends -y tesseract-ocr poppler-utils \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 rahbar \

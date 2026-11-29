@@ -1,6 +1,7 @@
-FROM nginx:1.30.6-alpine
+FROM nginx:1.30.7-alpine
 
-RUN apk upgrade --no-cache libxslt
+# Pull in Alpine security fixes released after the base image was built (libxml2, libxslt).
+RUN apk upgrade --no-cache
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY index.html /usr/share/nginx/html/index.html
