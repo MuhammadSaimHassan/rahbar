@@ -1,0 +1,12 @@
+# Part D/F4: every API replica appends its trace records to traces-<pod>.jsonl here
+# (they also go to stdout). ReadWriteOnce is enough on single-node minikube, where all
+# replicas share the node; a multi-node cluster needs a ReadWriteMany class instead.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: traces
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi

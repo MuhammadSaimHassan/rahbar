@@ -1,0 +1,869 @@
+{
+  "run_id": "20261128T133940Z",
+  "label": "baseline",
+  "api": "http://api:8000",
+  "seed": 42,
+  "index": {
+    "collection": "rahbar",
+    "generation": "d82b1647063143b9afbe97411d000423"
+  },
+  "golden": {
+    "file": "golden.jsonl",
+    "sha256": "61f504bd400c5315546ced0965c9b2a92536bbf90b51106b01023e82ed9110b3",
+    "questions": 8,
+    "ids": [
+      "o01",
+      "o03",
+      "o10",
+      "e02",
+      "a01",
+      "u04",
+      "h01",
+      "h03"
+    ]
+  },
+  "module": {
+    "embed_model": "nomic-embed-text",
+    "paraphrase_pairs": 16,
+    "unrelated_pairs": 16,
+    "in_domain_unrelated_pairs": 8,
+    "paraphrase_mean_cosine": 0.8296,
+    "unrelated_mean_cosine": 0.4006,
+    "gap": 0.429,
+    "paraphrase_min_cosine": 0.7254,
+    "unrelated_max_cosine": 0.4812,
+    "in_domain_unrelated_mean_cosine": 0.5075,
+    "in_domain_gap": 0.3221,
+    "in_domain_unrelated_max_cosine": 0.5787,
+    "embed_ms_per_chunk": {
+      "n": 30,
+      "mean": 564.8888,
+      "p50": 350.6164,
+      "p95": 1283.0788
+    },
+    "determinism": {
+      "texts": 10,
+      "max_abs_component_difference": 0.0,
+      "min_cosine_between_runs": 1.0
+    }
+  },
+  "component": {
+    "summary": {
+      "recall@3": 0.75,
+      "recall@5": 0.9167,
+      "mrr": 0.875,
+      "ndcg@5": 0.8406,
+      "questions_scored": 6,
+      "by_category": {
+        "answerable": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "hard": {
+          "recall@3": 0.25,
+          "recall@5": 0.75,
+          "mrr": 0.625,
+          "ndcg@5": 0.5219
+        }
+      },
+      "by_hard_kind": {
+        "multi_chunk": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131
+        },
+        "paraphrase": {
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.4307
+        }
+      },
+      "top1_score": {
+        "answerable_mean": 0.7727,
+        "unanswerable_mean": 0.6835,
+        "unanswerable_max": 0.69711018
+      }
+    },
+    "per_question": [
+      {
+        "id": "o01",
+        "category": "answerable",
+        "hard_kind": null,
+        "top1_score": 0.8561292899999999,
+        "filters": {
+          "doc_version": "2026-06"
+        },
+        "retrieve_ms": 261.4,
+        "retrieved": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 24,
+            "score": 0.8561292899999999,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 25,
+            "score": 0.83509004,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 24,
+            "score": 0.82523334,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 25,
+            "score": 0.79495335,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 24,
+            "score": 0.76628566,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "o03",
+        "category": "answerable",
+        "hard_kind": null,
+        "top1_score": 0.75701898,
+        "filters": {
+          "doc_version": "2026-06"
+        },
+        "retrieve_ms": 289.6,
+        "retrieved": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 9,
+            "score": 0.75701898,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 8,
+            "score": 0.75587595,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 19,
+            "score": 0.72927034,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 15,
+            "score": 0.72440803,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 25,
+            "score": 0.7237743,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "o10",
+        "category": "answerable",
+        "hard_kind": null,
+        "top1_score": 0.7884515,
+        "filters": {
+          "superseded": false
+        },
+        "retrieve_ms": 322.2,
+        "retrieved": [
+          {
+            "source": "fee-structure-page.html",
+            "page": 1,
+            "score": 0.7884515,
+            "doc_version": "snapshot-2026-11-04",
+            "status": "active"
+          },
+          {
+            "source": "fee-structure-page.html",
+            "page": 1,
+            "score": 0.74188006,
+            "doc_version": "snapshot-2026-11-04",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 33,
+            "score": 0.68884397,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 33,
+            "score": 0.68598586,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 18,
+            "score": 0.68288523,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "e02",
+        "category": "answerable",
+        "hard_kind": null,
+        "top1_score": 0.74355745,
+        "filters": {
+          "doc_version": "2026-06"
+        },
+        "retrieve_ms": 284.4,
+        "retrieved": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 12,
+            "score": 0.74355745,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 24,
+            "score": 0.7111680499999999,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 26,
+            "score": 0.69730735,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 13,
+            "score": 0.69687617,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 26,
+            "score": 0.6961801000000001,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "a01",
+        "category": "unanswerable",
+        "hard_kind": null,
+        "top1_score": 0.69711018,
+        "filters": {
+          "superseded": false
+        },
+        "retrieve_ms": 287.1,
+        "retrieved": [
+          {
+            "source": "annual-report-2023-24.pdf",
+            "page": 78,
+            "score": 0.69711018,
+            "doc_version": "2023-24",
+            "status": "active"
+          },
+          {
+            "source": "annual-report-2019-20.pdf",
+            "page": 7,
+            "score": 0.68325704,
+            "doc_version": "2019-20",
+            "status": "active"
+          },
+          {
+            "source": "annual-report-2019-20.pdf",
+            "page": 7,
+            "score": 0.6686362,
+            "doc_version": "2019-20",
+            "status": "active"
+          },
+          {
+            "source": "annual-report-2023-24.pdf",
+            "page": 7,
+            "score": 0.6646487,
+            "doc_version": "2023-24",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 3,
+            "score": 0.6594869,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "id": "u04",
+        "category": "unanswerable",
+        "hard_kind": null,
+        "top1_score": 0.66991484,
+        "filters": {
+          "superseded": false
+        },
+        "retrieve_ms": 322.9,
+        "retrieved": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 12,
+            "score": 0.66991484,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 13,
+            "score": 0.66991484,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 11,
+            "score": 0.66450298,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 10,
+            "score": 0.6640614300000001,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "page": 9,
+            "score": 0.65274906,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "id": "h01",
+        "category": "hard",
+        "hard_kind": "paraphrase",
+        "top1_score": 0.7626781499999999,
+        "filters": {
+          "superseded": false
+        },
+        "retrieve_ms": 348.9,
+        "retrieved": [
+          {
+            "source": "grading-page.html",
+            "page": 1,
+            "score": 0.7626781499999999,
+            "doc_version": "snapshot-2026-11-04",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 25,
+            "score": 0.7545846700000001,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 25,
+            "score": 0.73676467,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 13,
+            "score": 0.68766695,
+            "doc_version": "2026-06",
+            "status": "active"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 12,
+            "score": 0.6843285,
+            "doc_version": "2026-06",
+            "status": "active"
+          }
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306,
+        "first_relevant_rank": 4
+      },
+      {
+        "id": "h03",
+        "category": "hard",
+        "hard_kind": "multi_chunk",
+        "top1_score": 0.72826296,
+        "filters": {
+          "doc_version": "2023-08"
+        },
+        "retrieve_ms": 318.4,
+        "retrieved": [
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "page": 20,
+            "score": 0.72826296,
+            "doc_version": "2023-08",
+            "status": "archived"
+          },
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "page": 2,
+            "score": 0.68308383,
+            "doc_version": "2023-08",
+            "status": "archived"
+          },
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "page": 8,
+            "score": 0.6799158000000001,
+            "doc_version": "2023-08",
+            "status": "archived"
+          },
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "page": 12,
+            "score": 0.66420507,
+            "doc_version": "2023-08",
+            "status": "archived"
+          },
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "page": 16,
+            "score": 0.65405232,
+            "doc_version": "2023-08",
+            "status": "archived"
+          }
+        ],
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584,
+        "first_relevant_rank": 1
+      }
+    ]
+  },
+  "noise": {
+    "kind": "typos (two inner letters swapped in ~1/3 of words of 5+ letters)",
+    "seed": 42,
+    "recall@3": 0.75,
+    "recall@5": 0.9167,
+    "mrr": 0.875,
+    "ndcg@5": 0.8406,
+    "change": {
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0,
+      "ndcg@5": 0.0
+    },
+    "per_question": [
+      {
+        "id": "o01",
+        "query": "What minimum CGPA aovids an undergradutae acadmeic warning under the June 2026 rules?",
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "o03",
+        "query": "Unedr the June 2026 rlues, can I regitser for a course before passing its prerequisites?",
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "o10",
+        "query": "According to the captured fee page, when can a stduent's security deposit be refunded?",
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "e02",
+        "query": "In the graed-points table in caluse 2.3 of the June 2026 rules, how many points does A- carry?",
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "h01",
+        "query": "If my newest try at a cuorse I am repeating scores worse than before, which result ends up in my cumulative GPA?",
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306,
+        "first_relevant_rank": 4
+      },
+      {
+        "id": "h03",
+        "query": "How did the rule on a graduating student taking new elective courses in summer change between the Augsut 2023 rules and the June 2026 rules?",
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584,
+        "first_relevant_rank": 1
+      }
+    ]
+  },
+  "end_to_end": {
+    "summary": {
+      "questions": 8,
+      "faithfulness": 0.6667,
+      "faithfulness_judged": 3,
+      "judge_model": "llama3.2:3b",
+      "abstention_correctness": 1.0,
+      "unanswerable": 2,
+      "citation_validity": 1.0,
+      "citations": 3,
+      "answered_rate": 0.5,
+      "keyword_correctness": 0.5,
+      "fallback_rate": 0.375,
+      "false_abstention_rate": 0.0,
+      "latency_s": {
+        "p50": 59.55,
+        "p95": 140.9605,
+        "max": 180.78
+      }
+    },
+    "per_question": [
+      {
+        "id": "o01",
+        "category": "answerable",
+        "hard_kind": null,
+        "question": "What minimum CGPA avoids an undergraduate academic warning under the June 2026 rules?",
+        "trace_id": "eval-20261128T133940Z-o01",
+        "outcome": "grounded",
+        "seconds": 57.12,
+        "answer": "The minimum CGPA required to avoid an academic warning is 2.00. [academic-rules-handbook-jun-2026.pdf / 5.4 Academic Warning/Probation]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.4 Academic Warning/Probation",
+            "page": 24
+          }
+        ],
+        "valid_citations": 1,
+        "answered": true,
+        "keyword_correct": true,
+        "judge": {
+          "supported": true,
+          "model_said": true,
+          "unsupported_claim": "",
+          "claims": [
+            {
+              "claim": "The minimum CGPA required to avoid an academic warning is 2.00",
+              "evidence": "5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs.",
+              "evidence_found_in_context": true
+            }
+          ],
+          "judge_version": "claims-evidence-v2"
+        },
+        "judge_context": [
+          "[academic-rules-handbook-jun-2026.pdf p24] 5.4 Academic Warning/Probation\n\n5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs.",
+          "[academic-rules-handbook-jun-2026.pdf p25] 5.4 Academic Warning/Probation used for CGPA calculation.\n\n5.4 Minimum CGPA required to avoid academic warning is 2.00 Late conduct of Examination/ Missed Examination for all undergraduate programs.",
+          "[academic-rules-handbook-jun-2026.pdf p24] 5.6 Academic Warning/Probation\n\n5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed.\n\n| 18 | Undergraduate Academic Rules and Regulations 2026 |\n| --- | --- |",
+          "[academic-rules-handbook-jun-2026.pdf p25] 5.6 Academic Warning/Probation used for CGPA calculation.\n\n5.6 If CGPA remains below 2.00 for 3 consecutive semesters, recommendation of the HoD and approval of the Director, warning count becomes three and the admission of student at only in cases of unavoidable emergencies/situations. the University is automatically closed. Examples of such situations are hospitalization, serious road accident or death of a very close blood relative. Documentary evidence must be submitted to request permission to appear\n\n| | Undergraduate Academic Rules and Regulations 2026 | 19 |\n| --- | --- | --- |",
+          "[academic-rules-handbook-jun-2026.pdf p24] 5.5 Academic Warning/Probation\n\n5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one."
+        ]
+      },
+      {
+        "id": "o03",
+        "category": "answerable",
+        "hard_kind": null,
+        "question": "Under the June 2026 rules, can I register for a course before passing its prerequisites?",
+        "trace_id": "eval-20261128T133940Z-o03",
+        "outcome": "grounded",
+        "seconds": 61.98,
+        "answer": "{\"claim\": \"A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.\", \"source\": \"| 2 | Undergraduate Academic Rules and Regulations 2026 | 8 \\ academic-rules-handbook-jun-2026.pdf\"} [academic-rules-handbook-jun-2026.pdf / 1.20 Scheduling of Classes]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.20 Scheduling of Classes",
+            "page": 8
+          }
+        ],
+        "valid_citations": 1,
+        "answered": true,
+        "keyword_correct": true,
+        "judge": {
+          "supported": false,
+          "model_said": false,
+          "unsupported_claim": "A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.",
+          "claims": [
+            {
+              "claim": "A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.",
+              "evidence": "c) The academic office will be informed before the approved curriculum. cancellation of class so that students are notified well in time.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.",
+              "evidence": "",
+              "evidence_found_in_context": false
+            },
+            {
+              "claim": "A student can request closure of his/her admission to pursue studies elsewhere or for personal reasons.",
+              "evidence": "A student can request closure of his/her admission to pursue studies elsewhere or for personal reasons.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "A student can request closure of his/her admission to pursue studies elsewhere or for personal reasons.",
+              "evidence": "a) Clear all previous fees and dues before registration.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.",
+              "evidence": "",
+              "evidence_found_in_context": false
+            },
+            {
+              "claim": "If credit is given for a course, then credit will also be given for normally conducted once in an academic year, that its pre-requisite course(s).",
+              "evidence": "If credit is given for a course, then credit will also be given for normally conducted once in an academic year, that its pre-requisite course(s).",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.",
+              "evidence": "",
+              "evidence_found_in_context": false
+            },
+            {
+              "claim": "Any failed or missed course from a previous semester should become mandatory in the subsequent semester (if Offered), students at the start of a course.",
+              "evidence": "Any failed or missed course from a previous semester should become mandatory in the subsequent semester (if Offered), students at the start of a course.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the academic office.",
+              "evidence": "",
+              "evidence_found_in_context": false
+            },
+            {
+              "claim": "through midterm exams, assignments, quizzes, case studies or any other method considered appropriate by the course",
+              "evidence": "through midterm exams, assignments, quizzes, case studies or any other method considered appropriate by the course",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "Any failed or missed course from a previous semester should become mandatory in the subsequent semester (if Offered), students at the start of a course.",
+              "evidence": "Any failed or missed course from a previous semester should become mandatory in the subsequent semester (if Offered), students at the start of a course.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "students should not be allowed to skip its registration.",
+              "evidence": "students should not be allowed to skip its registration.",
+              "evidence_found_in_context": true
+            }
+          ],
+          "judge_version": "claims-evidence-v2"
+        },
+        "judge_context": [
+          "[academic-rules-handbook-jun-2026.pdf p9] 1.20 Scheduling of Classes\n\n1.20 A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the c) The academic office will be informed before the approved curriculum. cancellation of class so that students are notified well in time.\n\n| | U ndergraduate Academic Rules and Regulations 2026 | 3 |\n| --- | --- | --- |",
+          "[academic-rules-handbook-jun-2026.pdf p8] 1.20 Scheduling of Classes\n\n1.20 A student can only register for courses for which he/she has passed all the pre-requisite courses as specified in the c) The academic office will be informed before the approved curriculum. cancellation of class so that students are notified well in time.\n\n| 2 | Undergraduate Academic Rules and Regulations 2026 |\n| --- | --- |",
+          "[academic-rules-handbook-jun-2026.pdf p19] 3.33 4. Registration\n\n3.33 A student can request closure of his/her admission to pursue 4.1 The recommended course registration procedure is as follows: studies elsewhere or for personal reasons. a) Clear all previous fees and dues before registration.\n\nb) Register online.\n\nc) Pay semester fees by the due date.",
+          "[academic-rules-handbook-jun-2026.pdf p15] 3.11 New Admissions\n\n3.11 If credit is given for a course, then credit will also be given for normally conducted once in an academic year, that its pre-requisite course(s). is, before the commencement of Fall semester.",
+          "[academic-rules-handbook-jun-2026.pdf p25] Repeating a Course\n\nthrough midterm exams, assignments, quizzes, case studies or any other method considered appropriate by the course 5.8 Any failed or missed course from a previous semester should instructor and the University and communicated to the become mandatory in the subsequent semester (if Offered), students at the start of a course. and students should not be allowed to skip its registration."
+        ]
+      },
+      {
+        "id": "o10",
+        "category": "answerable",
+        "hard_kind": null,
+        "question": "According to the captured fee page, when can a student's security deposit be refunded?",
+        "trace_id": "eval-20261128T133940Z-o10",
+        "outcome": "grounded",
+        "seconds": 43.91,
+        "answer": "A student's security deposit can be refunded at the time of completion of degree or closing of admission. [fee-structure-page.html / Fee Refund Policy]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1
+          }
+        ],
+        "valid_citations": 1,
+        "answered": true,
+        "keyword_correct": true,
+        "judge": {
+          "supported": true,
+          "model_said": true,
+          "unsupported_claim": "",
+          "claims": [
+            {
+              "claim": "A student's security deposit can be refunded at the time of completion of degree or closing of admission.",
+              "evidence": "2. Security deposit is refundable at the time of completion of degree or closing of admission.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "The fee is charged on Semester basis, and it becomes due two weeks earlier than the start of a semester.",
+              "evidence": "The fee is charged on Semester basis, and it becomes due two students. weeks earlier than the start of a semester at the time of course",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "Admission Fee is non-refundable.",
+              "evidence": "1. Admission Fee is non-refundable.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "Tuition Fee is refunded in accordance with the guidelines of Higher Education Commission (HEC).",
+              "evidence": "3. Tuition Fee is refunded in accordance with the guidelines of Higher Education Commission (HEC).",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "A refundable security deposit of Rs 20,000 is also payable at the time of admission.",
+              "evidence": "[fee-structure-page.html p1] Security Deposit",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "The University accepts no responsibility for personal belongings left in the library unattended.",
+              "evidence": "[student-handbook-jun-2026.pdf p33] External Scholarships 10. Personal belongings (such as file covers, briefcases, Library material is issued for the following duration: handbags etc.) must be placed at the designated place.",
+              "evidence_found_in_context": true
+            },
+            {
+              "claim": "Theft of library material is a major offence that may result in immediate expulsion from the University.",
+              "evidence": "[student-handbook-jun-2026.pdf p33] External Scholarships 17. Borrower must return or renew all library material grounds to suspect that a breach of library rules is being promptly.",
+              "evidence_found_in_context": true
+            }
+          ],
+          "judge_version": "claims-evidence-v2"
+        },
+        "judge_context": [
+          "[fee-structure-page.html p1] Fee Refund Policy\n\n1. Admission Fee is non-refundable.\n\n2. Security deposit is refundable at the time of completion of degree or closing of admission.\n\n3. Tuition Fee is refunded in accordance with the guidelines of Higher Education Commission (HEC).\n\n| Timeline | Percentage of Fee |\n| --- | --- |\n| Upto 10th day of commencement of classes | 100% Fee Refund |\n| Upto 15th day of commencement of classes | 80% Fee Refund |\n| Upto 20th day of commencement of classes | 60% Fee Refund |\n| Upto 30th day of commencement of classes | 50% Fee Refund |\n| 31st day onwards of commencement of classes | No Refund |\n\nNote: Days shall be counted including working days and holidays.\n\nAfter declaration of FSc/A Level/Equivalent result, admission of a student stands cancelled if he/she fails to meet the required eligibility requirement for admission. The fee refund is calculated from the date of his/her result announcement.",
+          "[fee-structure-page.html p1] Security Deposit\n\nA refundable security deposit of Rs 20,000 is also payable at the time of admission.",
+          "[student-handbook-jun-2026.pdf p33] External Scholarships\n\n10. Personal belongings (such as file covers, briefcases, Library material is issued for the following duration: handbags etc.) must be placed at the designated place.\n\n| Patron Group | Loan Limit | Max Renew | Loan Period | Fine Rate | Fine Ceiling |\n| --- | --- | --- | --- | --- | --- |\n| PhD | 07 | 02 | 01 Month (s) | PKR 10/item/day | PKR 5,000 |\n| Graduate | 05 | 02 | 01 Month (s) | PKR 10/item/day | PKR 5,000 |\n| Undergradu ate | 04 | 02 | 02 Weeks | PKR 10/item/day | PKR 5,000 |\n\nThe University accepts no responsibility for personal belongings left in the library unattended.\n\n11. Members are not permitted to take phone calls and/or the voice messages, play games in the library. Turn the mobile phones ringer off. Library staff are not permitted to accept private telephone messages for readers except for emergency calls.\n\n12. Students are advised not to write on, tear off, or deface library material (books, furniture etc.) by ballpoint, marker, pen, pencil etc.\n\n13. Where the Librarian or other Library Staff has reasonable 17. Borrower must return or renew all library material grounds to suspect that a breach of library rules is being promptly. Borrowers should ensure that the material is committed, he or she has the power to require that any returned by the due date, otherwise fines will be imposed. person who is present in, or is leaving or attempting to\n\n18. Lost item charges are current item price in the market + leave the library, shall demonstrate to the satisfaction of 10% processing fee or else the replacement of the the Librarian or Library Staff that he or she is not in material? possession of any library property.\n\n19. If an item is found damaged at the time of its issue, the",
+          "[student-handbook-jun-2026.pdf p33] External Scholarships\n\nto the satisfaction of 10% processing fee or else the replacement of the the Librarian or Library Staff that he or she is not in material? possession of any library property.\n\n19. If an item is found damaged at the time of its issue, the\n\n14. No users of the library shall enter areas of the library student must immediately inform the library staff about designated by the Librarian “not for public access”, unless its condition. accompanied by a member of the library staff.\n\n20. Borrowers shall be responsible for any damage to the\n\n15. Reference material will NOT be issued. borrowed items. The librarian can ask the borrower to\n\n16. Renewal of borrowed books cannot be claimed as a right. replace the damaged item with the same item in Priority would be given to those in the waiting list, if any. excellent condition. The library has a right to recall the material on a when\n\n21. Members must notify the library of any change in their and where required basis. postal or email addresses.\n\nTheft of library material is a major offence that may result in immediate expulsion from the University.\n\n| | Student Handbook 2026 | 25 |\n| --- | --- | --- |",
+          "[student-handbook-jun-2026.pdf p18] II - FINANCIAL RULES Students’ Services\n\nThe University may utilize the services of its senior students in Fee Structure and Mode of Payment different activities of the University. Such students are paid for rendering their services. Preference is normally given to indigent The fee is charged on Semester basis, and it becomes due two students. weeks earlier than the start of a semester at the time of course"
+        ]
+      },
+      {
+        "id": "e02",
+        "category": "answerable",
+        "hard_kind": null,
+        "question": "In the grade-points table in clause 2.3 of the June 2026 rules, how many points does A- carry?",
+        "trace_id": "eval-20261128T133940Z-e02",
+        "outcome": "fallback",
+        "seconds": 64.39,
+        "answer": "I couldn't verify an answer against the university sources. Please try again.",
+        "citations": [],
+        "valid_citations": 0,
+        "answered": false,
+        "keyword_correct": false
+      },
+      {
+        "id": "a01",
+        "category": "unanswerable",
+        "hard_kind": null,
+        "question": "What time does the current Islamabad campus shuttle leave the Saddar stop on weekdays?",
+        "trace_id": "eval-20261128T133940Z-a01",
+        "outcome": "abstained",
+        "seconds": 0.33,
+        "answer": "The retrieved university sources do not cover this question.",
+        "citations": [],
+        "valid_citations": 0,
+        "answered": false,
+        "abstention_correct": true
+      },
+      {
+        "id": "u04",
+        "category": "unanswerable",
+        "hard_kind": null,
+        "question": "What is the required dress code for the convocation ceremony?",
+        "trace_id": "eval-20261128T133940Z-u04",
+        "outcome": "abstained",
+        "seconds": 0.28,
+        "answer": "The retrieved university sources do not cover this question.",
+        "citations": [],
+        "valid_citations": 0,
+        "answered": false,
+        "abstention_correct": true
+      },
+      {
+        "id": "h01",
+        "category": "hard",
+        "hard_kind": "paraphrase",
+        "question": "If my newest try at a course I am repeating scores worse than before, which result ends up in my cumulative GPA?",
+        "trace_id": "eval-20261128T133940Z-h01",
+        "outcome": "fallback",
+        "seconds": 180.78,
+        "answer": "I couldn't verify an answer against the university sources. Please try again.",
+        "citations": [],
+        "valid_citations": 0,
+        "answered": false,
+        "keyword_correct": false
+      },
+      {
+        "id": "h03",
+        "category": "hard",
+        "hard_kind": "multi_chunk",
+        "question": "How did the rule on a graduating student taking new elective courses in summer change between the August 2023 rules and the June 2026 rules?",
+        "trace_id": "eval-20261128T133940Z-h03",
+        "outcome": "fallback",
+        "seconds": 67.01,
+        "answer": "I couldn't verify an answer against the university sources. Please try again.",
+        "citations": [],
+        "valid_citations": 0,
+        "answered": false,
+        "keyword_correct": false
+      }
+    ]
+  },
+  "seconds": 837.3
+}

@@ -1,0 +1,75 @@
+# Golden questions WRITTEN BY HAND by the group (author: human). Part B needs at least 8.
+# Written by Muhammad Hassan (hs-*) and Saim Hassan (ss-*) from the source documents;
+# an AI tool helped only with formatting and checking (see the report's AI statement).
+# Every expected string was checked on the cited page of the indexed corpus (2026-11-28).
+#
+# For each question:
+#   id          hs-<n> (Hassan), ss-<n> (Saim)
+#   category    answerable | unanswerable | hard
+#   hard_kind   paraphrase | multi_chunk | batch_b   (only for category: hard)
+#   question    the question as a student would type it
+#   expected    1-3 short strings a correct answer must contain (omit for unanswerable)
+#   ground_truth  document file name, doc_id, doc_version and physical PDF page(s)
+#               (page 1 for HTML/Markdown). Omit for unanswerable.
+#   written_by  author
+questions:
+  - id: hs-1
+    category: answerable
+    question: How much is the one-time admission fee charged when someone joins FAST-NUCES?
+    expected: ["30,000"]
+    ground_truth:
+      - {source: fee-structure-page.html, doc_id: fee-structure-page, doc_version: "snapshot-2026-11-04", pages: [1]}
+    written_by: "MUHAMMAD_HASSAN"
+
+  - id: hs-2
+    category: answerable
+    question: How many BS Computer Science students graduated from the Islamabad campus in 2019-20?
+    expected: ["207"]
+    ground_truth:
+      - {source: annual-report-2019-20.pdf, doc_id: annual-report-2019-20, doc_version: "2019-20", section: Graduation Summary, pages: [20]}
+    written_by: "MUHAMMAD_HASSAN"
+
+  - id: hs-3
+    category: unanswerable
+    question: When is the CS4032 midterm examination scheduled for the Islamabad campus in Fall 2026?
+    written_by: "MUHAMMAD_HASSAN"
+
+  - id: hs-4
+    category: hard
+    hard_kind: paraphrase
+    question: I'm just starting my BS and need to pause my studies. Can I freeze one of my first two semesters, and is there any exception for a serious hardship?
+    expected: ["2 semesters", "extreme hardship"]
+    ground_truth:
+      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "4.18", pages: [22]}
+    written_by: "MUHAMMAD_HASSAN"
+
+  - id: ss-1
+    category: answerable
+    question: How many people applied for BS Software Engineering at the Islamabad campus during the 2023-24 admission cycle?
+    expected: ["250"]
+    ground_truth:
+      - {source: annual-report-2023-24.pdf, doc_id: annual-report-2023-24, doc_version: "2023-24", pages: [18]}
+    written_by: "SAIM_HASSAN"
+
+  - id: ss-2
+    category: answerable
+    question: My transcript shows a W beside one of my courses. What does that grade mean?
+    expected: ["Withdrawn"]
+    ground_truth:
+      - {source: grading-page.html, doc_id: grading-page, doc_version: "snapshot-2026-11-04", pages: [1]}
+    written_by: "SAIM_HASSAN"
+
+  - id: ss-3
+    category: unanswerable
+    question: How many marks did I get in my most recent CS4032 quiz?
+    written_by: "SAIM_HASSAN"
+
+  - id: ss-4
+    category: hard
+    hard_kind: multi_chunk
+    question: For the bachelor's merit scholarship, how does a student qualify for it at admission, and what semester GPA must they maintain to keep receiving it?
+    expected: ["Top Three", "3.0"]
+    ground_truth:
+      - {source: student-handbook-jun-2026.pdf, doc_id: student-handbook-jun-2026, doc_version: "2026-06", pages: [19]}
+      - {source: student-handbook-jun-2026.pdf, doc_id: student-handbook-jun-2026, doc_version: "2026-06", pages: [20]}
+    written_by: "SAIM_HASSAN"

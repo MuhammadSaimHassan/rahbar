@@ -1,0 +1,19 @@
+# Release gate (Assignment 3, Part C2). On the cluster this file comes from the
+# ConfigMap release-gate (k8s/overlays/ragops/gate-configmap.yaml), so changing a
+# threshold changes the outcome without rebuilding any image (Part F2).
+#
+# Rule kinds:
+#   max_drop_vs_baseline: candidate >= baseline - value
+#   min_vs_baseline:      candidate >= baseline + value   (0 = "not lower than baseline")
+#   min / max:            absolute bounds
+# Justification of each value: docs/RELEASE-GATE.md
+rules:
+  - {metric: component.summary.recall@5, max_drop_vs_baseline: 0.02}
+  - {metric: component.summary.ndcg@5, max_drop_vs_baseline: 0.05}
+  - {metric: end_to_end.summary.faithfulness, min: 0.5}
+  - {metric: end_to_end.summary.abstention_correctness, min_vs_baseline: 0.0}
+  - {metric: end_to_end.summary.citation_validity, min: 0.95}
+  - {metric: end_to_end.summary.latency_s.p95, max: 240}
+  # Added after the all-minilm candidate passed the first gate while abstaining on 5 of 6
+  # answerable questions (its similarity scale sits below the 0.70 relevance floor).
+  - {metric: end_to_end.summary.answered_rate, max_drop_vs_baseline: 0.10}

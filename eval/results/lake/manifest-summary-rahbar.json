@@ -1,0 +1,713 @@
+{
+  "documents": {
+    "academic-rules-undergrad@2026-06": {
+      "key": "academic-rules-undergrad@2026-06",
+      "doc_id": "academic-rules-undergrad",
+      "version": "2026-06",
+      "title": "Academic Rules Handbook (Jun 2026)",
+      "source": "https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf",
+      "file": "academic-rules-handbook-jun-2026.pdf",
+      "sha256": "4cfee3e191b84aeb9168f17656c7642212ff52b90f2780d028b33c154aa74b62",
+      "text_sha256": "f2450c0cfe0e36ade5cc839fe341e28aa4339d9866c4301d8759d44943c730f3",
+      "pages": 58,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/academic-rules-undergrad/2026-06/academic-rules-handbook-jun-2026.pdf",
+      "chunks": 291
+    },
+    "annual-report-2019-20@2019-20": {
+      "key": "annual-report-2019-20@2019-20",
+      "doc_id": "annual-report-2019-20",
+      "version": "2019-20",
+      "title": "Annual Report 2019-20",
+      "source": "https://nu.edu.pk/public/downloads/AnnualReportForm/Annual%20Report%202019-20.pdf",
+      "file": "annual-report-2019-20.pdf",
+      "sha256": "4d1961e340b13273bb039805ab5fd5e2c7bd0144a5bd5870f2ce4da13becd650",
+      "text_sha256": "e9b75173f133645fb1966cd5f0c50122ab4819db359d18b6360067ddf6f080f1",
+      "pages": 33,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/annual-report-2019-20/2019-20/annual-report-2019-20.pdf",
+      "chunks": 44
+    },
+    "annual-report-2023-24@2023-24": {
+      "key": "annual-report-2023-24@2023-24",
+      "doc_id": "annual-report-2023-24",
+      "version": "2023-24",
+      "title": "Annual Report 2023-24",
+      "source": "https://nu.edu.pk/public/downloads/AnnualReportForm/Annual%20Report%202023-24.pdf",
+      "file": "annual-report-2023-24.pdf",
+      "sha256": "3c9d89e84af24df4b939f10e32c620a3877b276acea1db52f1aae4098e5c057a",
+      "text_sha256": "5b08cd8ca8835183fc68ca929c750663bfa2c7ae9af27034d3db59effb0db900",
+      "pages": 85,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/annual-report-2023-24/2023-24/annual-report-2023-24.pdf",
+      "chunks": 314
+    },
+    "faculty-entrepreneurship-and-technical-start-ups-policy@2022-05": {
+      "key": "faculty-entrepreneurship-and-technical-start-ups-policy@2022-05",
+      "doc_id": "faculty-entrepreneurship-and-technical-start-ups-policy",
+      "version": "2022-05",
+      "title": "Faculty Entrepreneurship and Technical Start-ups Policy",
+      "source": "https://nu.edu.pk/OricResources/ResearchPolicies/27.pdf?20220530",
+      "file": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "sha256": "c2d5c7648d1593daf34d5c0596ede476e8984b0551830cc1690017e6e22f1359",
+      "text_sha256": "594fee816b72f9cb7272ab066e7dfbdeb0d64b6a69fad0326a7d77eaed53a0be",
+      "pages": 8,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/faculty-entrepreneurship-and-technical-start-ups-policy/2022-05/faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "chunks": 21
+    },
+    "fee-structure-page@snapshot-2026-11-04": {
+      "key": "fee-structure-page@snapshot-2026-11-04",
+      "doc_id": "fee-structure-page",
+      "version": "snapshot-2026-11-04",
+      "title": "Fee Structure page",
+      "source": "https://www.nu.edu.pk/Admissions/FeeStructure",
+      "file": "fee-structure-page.html",
+      "sha256": "ec8872ae77cac7e96e20e6979933f36b00aaeb0ab3f668a2116e521c655e7b90",
+      "text_sha256": "c2927ff4387f24e693691f0689392a393415639d6bbd1cf286b5a291cd9aaca1",
+      "pages": 1,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/fee-structure-page/snapshot-2026-11-04/fee-structure-page.html",
+      "chunks": 8
+    },
+    "grading-page@snapshot-2026-11-04": {
+      "key": "grading-page@snapshot-2026-11-04",
+      "doc_id": "grading-page",
+      "version": "snapshot-2026-11-04",
+      "title": "Grading page",
+      "source": "https://www.nu.edu.pk/Student/Grading",
+      "file": "grading-page.html",
+      "sha256": "66a995b4d8474e914d37bfa14755a5361f47327d5a7314f9b7ec15d9b6176e6e",
+      "text_sha256": "2ad005f0e00b9e7a7d8684978cf4efad5a9ceac085ff6d51244732d021341c31",
+      "pages": 1,
+      "status": "archived",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "archive/grading-page/snapshot-2026-11-04/grading-page.html",
+      "chunks": 8
+    },
+    "prospectus-2026-academic-rules-and-regulations@2026": {
+      "key": "prospectus-2026-academic-rules-and-regulations@2026",
+      "doc_id": "prospectus-2026-academic-rules-and-regulations",
+      "version": "2026",
+      "title": "Prospectus 2026 - Academic Rules and Regulations",
+      "source": "https://nu.edu.pk/Admissions/ProspectusUpload/Academic%20Rules%20and%20Regulations.pdf",
+      "file": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "sha256": "a7e7f6896a59eb9413c9e8826e6c4c018ebe52045d10cebfcba92ded10a3174a",
+      "text_sha256": "2fb005b53e34976831f6984bc7efdbe1d2b1926c059464d7b858a70c15bfe49b",
+      "pages": 5,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/prospectus-2026-academic-rules-and-regulations/2026/prospectus-2026-academic-rules-and-regulations.pdf",
+      "chunks": 15
+    },
+    "student-handbook-jun-2026@2026-06": {
+      "key": "student-handbook-jun-2026@2026-06",
+      "doc_id": "student-handbook-jun-2026",
+      "version": "2026-06",
+      "title": "Student Handbook (Jun 2026)",
+      "source": "https://nu.edu.pk/public/downloads/Student_Handbook_2026.pdf",
+      "file": "student-handbook-jun-2026.pdf",
+      "sha256": "717eb4b8d37e50185ffe952735c08ef19edd16074d547f10ebd22cf23da67c4d",
+      "text_sha256": "be8d3ea9643c5f918f8933e9b21b7247d26a4009280e385f6d5056c19fadeb19",
+      "pages": 64,
+      "status": "active",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "docs/student-handbook-jun-2026/2026-06/student-handbook-jun-2026.pdf",
+      "chunks": 122
+    },
+    "academic-rules-undergrad@2023-08": {
+      "key": "academic-rules-undergrad@2023-08",
+      "doc_id": "academic-rules-undergrad",
+      "version": "2023-08",
+      "title": "Undergraduate Academic Rules (Aug 2023)",
+      "source": "https://nu.edu.pk/public/downloads/Academic-Rules-Undergrad-Aug-2023.pdf",
+      "file": "undergraduate-academic-rules-aug-2023.pdf",
+      "sha256": "cddfe1f5e9770132e27d686abd1c2e6742ef4732f0c2f431ed514bc1691d2004",
+      "text_sha256": "48ab49f0343b6f027c1df7dea3e6d895c6223bb73fb213c327a925159b74839d",
+      "pages": 26,
+      "status": "archived",
+      "synthetic": false,
+      "ingested_run": "20261128T104838Z",
+      "path": "archive/academic-rules-undergrad/2023-08/undergraduate-academic-rules-aug-2023.pdf",
+      "chunks": 127
+    },
+    "grading-page@snapshot-2026-12-01": {
+      "key": "grading-page@snapshot-2026-12-01",
+      "doc_id": "grading-page",
+      "version": "snapshot-2026-12-01",
+      "title": "Grading page (synthetic Dec 2026 revision)",
+      "source": "https://www.nu.edu.pk/Student/Grading",
+      "file": "b06-grading-page-2026-12.html",
+      "sha256": "39ebbe26aebbf0934b9ad481b087806987bf62523bc818c0db3f4802c759bfbf",
+      "text_sha256": "b0bc2c3d7a8082e9141d3871777e60851bdde5e1c0b63a8bbf40031b34b4d67b",
+      "pages": 1,
+      "status": "active",
+      "synthetic": true,
+      "ingested_run": "20261129T101846Z",
+      "path": "docs/grading-page/snapshot-2026-12-01/b06-grading-page-2026-12.html",
+      "chunks": 8
+    },
+    "library-services@2026-10": {
+      "key": "library-services@2026-10",
+      "doc_id": "library-services",
+      "version": "2026-10",
+      "title": "Library Services (synthetic)",
+      "source": "https://example.test/library",
+      "file": "b07-library-services.md",
+      "sha256": "5d372a1c1adbab5e77efe501d3334578e5e02180b0e16df27aed8add267bdfb6",
+      "text_sha256": "1e906ba878d01f36400a846fa93324e0237f65e2968dc99580e8b6bbf28a1069",
+      "pages": 1,
+      "status": "active",
+      "synthetic": true,
+      "ingested_run": "20261129T101846Z",
+      "path": "docs/library-services/2026-10/b07-library-services.md",
+      "chunks": 6
+    },
+    "parking-and-vehicle-rules@2026-11": {
+      "key": "parking-and-vehicle-rules@2026-11",
+      "doc_id": "parking-and-vehicle-rules",
+      "version": "2026-11",
+      "title": "Campus Parking and Vehicle Rules (synthetic)",
+      "source": "https://example.test/parking-and-vehicle-rules",
+      "file": "b10-parking-and-vehicle-rules.md",
+      "sha256": "f044682165418ab10567e9095ee967160f7365d7b0dbf97afcf44b6b996d84a7",
+      "text_sha256": "d484793d88cb39f4712accedad1b1aadb3efc02efb0e54298c7fad801710438e",
+      "pages": 1,
+      "status": "active",
+      "synthetic": true,
+      "ingested_run": "20261129T101846Z",
+      "path": "docs/parking-and-vehicle-rules/2026-11/b10-parking-and-vehicle-rules.md",
+      "chunks": 6
+    },
+    "cafeteria-guidelines@2026-11": {
+      "key": "cafeteria-guidelines@2026-11",
+      "doc_id": "cafeteria-guidelines",
+      "version": "2026-11",
+      "title": "Cafeteria Guidelines (synthetic)",
+      "source": "https://example.test/cafeteria-guidelines",
+      "file": "b11-cafeteria-guidelines.md",
+      "sha256": "526b788a1574f5a3425d777ea3781d986d5e0bbd47f97925d4ec0535390152c2",
+      "text_sha256": "69cf44cb6a897a930ed06b910e7b60c1749e186fd59f3b31d7108d16bc4284e7",
+      "pages": 1,
+      "status": "active",
+      "synthetic": true,
+      "ingested_run": "20261129T101846Z",
+      "path": "docs/cafeteria-guidelines/2026-11/b11-cafeteria-guidelines.md",
+      "chunks": 6
+    },
+    "sports-complex-rules@2026-11": {
+      "key": "sports-complex-rules@2026-11",
+      "doc_id": "sports-complex-rules",
+      "version": "2026-11",
+      "title": "Sports Complex Rules (synthetic)",
+      "source": "https://example.test/sports-complex-rules",
+      "file": "b12-sports-complex-rules.md",
+      "sha256": "5ed90ed685aee0ef70ddc33ce8cfe3dd69582be05043a8fabd2d91402bf7d02b",
+      "text_sha256": "5524953c918f41b803baedffd226f163457f2a33dcd23a6d2cf78c91a1ff0a6c",
+      "pages": 1,
+      "status": "active",
+      "synthetic": true,
+      "ingested_run": "20261129T101846Z",
+      "path": "docs/sports-complex-rules/2026-11/b12-sports-complex-rules.md",
+      "chunks": 6
+    }
+  },
+  "quarantine": {
+    "66a995b4d8474e914d37bfa14755a5361f47327d5a7314f9b7ec15d9b6176e6e": {
+      "file": "b01-grading-policy-mirror.html",
+      "doc_key": "grading-policy-mirror@2026-11",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3942 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of grading-policy-mirror"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of grading-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      }
+    },
+    "ec8872ae77cac7e96e20e6979933f36b00aaeb0ab3f668a2116e521c655e7b90": {
+      "file": "b02-fees-2026-copy.html",
+      "doc_key": "fees-shared-copy@2026-11",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3059 chars, 100% clean, 99% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of fees-shared-copy"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of fee-structure-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      }
+    },
+    "f4b8d7ded3eef4669ce192dab51e947d24098afbdc5f3e0410b1ccd4e5c223ce": {
+      "file": "b03-academic-rules-summary.md",
+      "doc_key": "academic-rules-summary@2026-09",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "17521 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-09, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of academic-rules-summary"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "near-duplicate of prospectus-2026-academic-rules-and-regulations@2026 (cosine 0.992 >= 0.95)"
+        }
+      }
+    },
+    "5eeea65b643020e4de23ba3238edbf99b7f10427e8dd160943f3b83b7d9decfb": {
+      "file": "b04-start-ups-policy.pdf",
+      "doc_key": "start-ups-policy-reupload@2022-05",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "extraction failed: PdfminerException: Unexpected EOF"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: page count; truncated: 1,549,123 bytes on disk, 3,872,809 declared; truncated: PDF has no %%EOF trailer"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of start-ups-policy-reupload"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      }
+    },
+    "bd7ede4fe3f35d226855dc83cbe8bcdea3778d38655eb005ec2569bd2bfcdcbb": {
+      "file": "b05-hostel-rules.md",
+      "doc_key": "hostel-rules@unversioned",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "989 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: source, doc_version"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "not compared: document has no version"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest academic-rules-undergrad@2026-06 at 0.754"
+        }
+      }
+    },
+    "8f171997a72a1191c3c7361d2ae21068e5a32c0ea4dc425cde8ddbe2563a0442": {
+      "file": "b08-scanned-circular.txt",
+      "doc_key": "scanned-circular@2026-10",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "garbled: only 84% normal characters"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-10, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of scanned-circular"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      }
+    },
+    "2bedbeb24e19b18d29b619f570f3892ad8106c373a1b4f06d70d7ea6df0e228c": {
+      "file": "b09-empty-notice.md",
+      "doc_key": "empty-notice@2026-11",
+      "run": "20261128T110102Z",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "empty: 68 characters of text"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of empty-notice"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "run": "20261128T104838Z",
+      "operation": "ingest /corpus",
+      "stats": {
+        "files_seen": 9,
+        "unchanged": 0,
+        "accepted": 8,
+        "archived": 1,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 950,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 0
+      },
+      "generation": "86884250a805484cbe50b329f877944e"
+    },
+    {
+      "run": "20261128T110046Z",
+      "operation": "ingest /corpus",
+      "stats": {
+        "files_seen": 9,
+        "unchanged": 9,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 0
+      },
+      "generation": null
+    },
+    {
+      "run": "20261128T110102Z",
+      "operation": "ingest /corpus-batches/batch-b",
+      "stats": {
+        "files_seen": 12,
+        "unchanged": 0,
+        "accepted": 5,
+        "archived": 0,
+        "quarantined": 7,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 1,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 32,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 8
+      },
+      "generation": "0cda3f11e92d447eb92205c6edc03296"
+    },
+    {
+      "run": "20261128T110224Z",
+      "operation": "ingest /corpus-batches/batch-b",
+      "stats": {
+        "files_seen": 12,
+        "unchanged": 5,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 7,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 0
+      },
+      "generation": null
+    },
+    {
+      "run": "20261128T110252Z",
+      "operation": "ingest /data/lake/inbox",
+      "stats": {
+        "files_seen": 1,
+        "unchanged": 0,
+        "accepted": 1,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 1,
+        "superseded_now": 0,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 7,
+        "chunks_deleted": 6,
+        "chunks_status_changed": 0
+      },
+      "generation": "67560f54fdb1477cac4d52825ca4cacc"
+    },
+    {
+      "run": "20261128T110320Z",
+      "operation": "delete sports-complex-rules",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 1,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 6,
+        "chunks_status_changed": 0
+      },
+      "generation": "59202f9b69bb4daeb6fd72e8b4810d2b"
+    },
+    {
+      "run": "20261128T110654Z",
+      "operation": "restore grading-page@snapshot-2026-11-04",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 1,
+        "deleted_documents": 0,
+        "restored": 1,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 16
+      },
+      "generation": "a6f55f887f1d4e45854115afceb77189"
+    },
+    {
+      "run": "20261128T110759Z",
+      "operation": "restore grading-page@snapshot-2026-12-01",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 1,
+        "deleted_documents": 0,
+        "restored": 1,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 16
+      },
+      "generation": "8bf3c51bbe3344a585ccc14d10319d77"
+    },
+    {
+      "run": "20261128T110812Z",
+      "operation": "audit",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 0
+      },
+      "generation": null
+    },
+    {
+      "run": "20261128T113509Z",
+      "operation": "restore grading-page@snapshot-2026-11-04",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 1,
+        "deleted_documents": 0,
+        "restored": 1,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 16
+      },
+      "generation": "b783211846b04a9ba4b9f47299309369"
+    },
+    {
+      "run": "20261128T113520Z",
+      "operation": "delete grading-page@snapshot-2026-12-01",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 1,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 8,
+        "chunks_status_changed": 0
+      },
+      "generation": "146109c8e63741e5bcf5cff0252d698c"
+    },
+    {
+      "run": "20261128T113531Z",
+      "operation": "delete library-services",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 1,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 6,
+        "chunks_status_changed": 0
+      },
+      "generation": "2f0a2d72aff248f2ad9b1072f604008c"
+    },
+    {
+      "run": "20261128T113542Z",
+      "operation": "delete parking-and-vehicle-rules",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 1,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 7,
+        "chunks_status_changed": 0
+      },
+      "generation": "3ad532669b9b44209f4e4d6808ca26fb"
+    },
+    {
+      "run": "20261128T113554Z",
+      "operation": "delete cafeteria-guidelines",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 1,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 6,
+        "chunks_status_changed": 0
+      },
+      "generation": "d82b1647063143b9afbe97411d000423"
+    },
+    {
+      "run": "20261128T113605Z",
+      "operation": "audit",
+      "stats": {
+        "files_seen": 0,
+        "unchanged": 0,
+        "accepted": 0,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 0,
+        "replaced": 0,
+        "superseded_now": 0,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 0,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 0
+      },
+      "generation": null
+    },
+    {
+      "run": "20261129T101846Z",
+      "operation": "ingest /corpus-batches/batch-b",
+      "stats": {
+        "files_seen": 12,
+        "unchanged": 0,
+        "accepted": 5,
+        "archived": 0,
+        "quarantined": 0,
+        "previously_quarantined": 7,
+        "replaced": 0,
+        "superseded_now": 1,
+        "deleted_documents": 0,
+        "restored": 0,
+        "chunks_embedded": 32,
+        "chunks_deleted": 0,
+        "chunks_status_changed": 8
+      },
+      "generation": "2b1484d93c5445b9bea1d534b103041a"
+    }
+  ]
+}

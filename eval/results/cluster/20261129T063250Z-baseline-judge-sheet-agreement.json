@@ -1,0 +1,28 @@
+{
+  "sheet": "20261129T063250Z-baseline-judge-sheet.jsonl",
+  "labelled": 9,
+  "agreement": 0.6667,
+  "cohen_kappa": 0.3077,
+  "judge_supported_rate": 0.5556,
+  "human_supported_rate": 0.6667,
+  "disagreements": [
+    {
+      "id": "o05",
+      "judge": true,
+      "human": false,
+      "note": "The context states that failing Theory while passing Lab requires repeating both Theory and Lab."
+    },
+    {
+      "id": "o07",
+      "judge": false,
+      "human": true,
+      "note": null
+    },
+    {
+      "id": "hs-1",
+      "judge": false,
+      "human": true,
+      "note": null
+    }
+  ]
+}

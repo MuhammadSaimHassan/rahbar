@@ -1,0 +1,70 @@
+# Part C1/F3 candidate: a deliberately bad change: the small all-minilm embedding model (384 dimensions)
+# instead of nomic-embed-text, in its own collection. Expected to be stopped by the gate.
+# Build its collection first (only writer = the ingestion Job):
+#   python scripts/ingest_job.py --env CHROMA_COLLECTION=rahbar-minilm --env EMBED_MODEL=all-minilm --env EMBED_DIMENSION=384 --env EMBED_TRUNCATE=true --inbox /corpus
+# (all-minilm's context is too small for 400-token chunks; truncation cuts their ends)
+# then: kubectl --context=rahbar apply -f k8s/candidates/minilm.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-candidate
+  namespace: rahbar
+  labels: {app: api-candidate, candidate: minilm}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: api-candidate}
+  template:
+    metadata:
+      labels: {app: api-candidate, candidate: minilm}
+    spec:
+      serviceAccountName: api
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: rahbar-api:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: rahbar-config}
+          env:
+            - {name: CHROMA_COLLECTION, value: rahbar-minilm}
+            - {name: EMBED_MODEL, value: all-minilm}
+            - {name: EMBED_DIMENSION, value: "384"}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 12
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: traces, mountPath: /data/traces}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+        - name: traces
+          persistentVolumeClaim: {claimName: traces}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-candidate
+  namespace: rahbar
+spec:
+  selector: {app: api-candidate}
+  ports:
+    - {name: http, port: 8000, targetPort: http}

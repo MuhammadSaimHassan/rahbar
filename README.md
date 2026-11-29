@@ -12,6 +12,111 @@ actual state when workflows are published; it is not evidence of a completed hos
 run. Docker Hub setup, protected-branch evidence and hosted CD remain pending.
 See [submission status](docs/SUBMISSION.md) for the remaining acceptance work.
 
+## Assignment 3: RAGOps layer
+
+Cluster setup from a fresh checkout: [k8s/README.md](k8s/README.md) (overlay `k8s/overlays/ragops`).
+Commands run from the repository root; `python` is the project venv (`.venv`).
+
+### Part A: data management (verify and update)
+
+| Step | Command |
+| --- | --- |
+| Build Batch B (12 documents, planted problems) | `python corpus/make_batch_b.py` |
+| Calibrate quality and near-duplicate thresholds | `python eval/calibrate_verification.py` |
+| Ingest batch A with verification (Job) | `python scripts/ingest_job.py --inbox /corpus` |
+| Re-run on the unchanged corpus: 0 chunks embedded | `python scripts/ingest_job.py --inbox /corpus` |
+| Ingest batch B | `python scripts/ingest_job.py --inbox /corpus-batches/batch-b` |
+| Changed document replaces only its chunks | `kubectl cp` `corpus/demo/changed-parking/*` into the `lake-browser` Pod's `/data/lake/inbox/`, then `python scripts/ingest_job.py --inbox /data/lake/inbox` |
+| Delete a document; count by doc id proves no orphans | `python scripts/ingest_job.py --delete sports-complex-rules` |
+| Roll back to an archived version, and forward again | `python scripts/ingest_job.py --restore grading-page@snapshot-2026-11-04` |
+| Chunk counts per document only | `python scripts/ingest_job.py --audit` |
+| Copy run reports into `eval/results/lake/` | `python scripts/pull_lake_reports.py` |
+
+The verification stage (`indexer/pipeline/verify.py`) runs after extraction and before
+chunking: quality, completeness, recency and uniqueness, each pass/fail with a reason.
+Failures are copied to `quarantine/` on the lake PVC and never indexed; a superseded
+version is indexed but archived (`superseded=true`, excluded from retrieval) and can be
+restored without re-embedding (`indexer/pipeline/incremental.py`). Every run writes
+`reports/<run>/ingest-report.{json,md}`; committed copies are in
+[eval/results/lake/](eval/results/lake/).
+
+### Part B: offline testing at three levels
+
+| Step | Command |
+| --- | --- |
+| Build `eval/golden.jsonl` and check its composition | `python eval/build_golden.py --strict` |
+| Review sheet for the synthetic questions | `kubectl ... port-forward svc/chroma 8002:8000`, then `python eval/make_review_sheet.py` (record results in `eval/golden_reviews.yaml`) |
+| **Run the whole suite** (module, component, end-to-end; timestamped result in `eval/results/`) | `kubectl --context=rahbar -n rahbar port-forward svc/api 8001:8000`, then `python eval/suite.py --label baseline` |
+| Retrieval and embedding levels only (about 1 minute) | `python eval/suite.py --label quick --skip-e2e` |
+| Stochasticity: run twice with fixed seeds, then compare | `python eval/compare_runs.py eval/results/<run1>.json eval/results/<run2>.json --out eval/results/stochasticity.md` |
+| Judge vs hand labels (labels in `eval/judge_labels.yaml`) | `python eval/judge_agreement.py eval/results/<run>-judge-sheet.jsonl` |
+
+Golden set sources: `eval/golden.yaml` (A2, labelled synthetic: written with Codex),
+`eval/golden_additions.yaml` (synthetic), `eval/golden_human.yaml` (written by hand by the
+group). Embedding pairs: `eval/embedding_pairs.jsonl`. Generation uses `LLM_SEED`
+(ConfigMap, default 42); the suite sends `X-Cache-Bypass: 1` so repeated runs measure
+generation rather than the answer cache.
+
+### Part C and F2/F3: change experiment, release gate, controlled release
+
+The change (C1) is **chunk size 400/50 -> 300/50** in its own collection `rahbar-c300`; the
+deliberately bad candidate is the **all-minilm** embedding model (`rahbar-minilm`). The gate
+(C2) thresholds are the ConfigMap `release-gate` (`k8s/overlays/ragops/gate-configmap.yaml`,
+same rules as `eval/gate.yaml`); `eval/gate.py` exits 0 (PASS) or 1 (FAIL).
+
+| Step | Command |
+| --- | --- |
+| Eval image (suite + gate) | `docker build -t rahbar-eval:dev eval` then `minikube -p rahbar image load rahbar-eval:dev` |
+| Build a candidate's collection (ingestion Job, only writer) | `python scripts/ingest_job.py --env CHROMA_COLLECTION=rahbar-c300 --env CHUNK_SIZE=300 --inbox /corpus` |
+| Record the baseline (suite on live api, result promoted on the PVC) | `kubectl --context=rahbar apply -f k8s/eval-baseline-job.yaml` |
+| Deploy a candidate (second Deployment + Service, own collection) | `kubectl --context=rahbar apply -f k8s/candidates/chunk300.yaml` (or `minilm.yaml`) |
+| Run the suite + gate against the candidate (Job fails if the gate fails) | `kubectl --context=rahbar -n rahbar delete job eval-candidate --ignore-not-found; kubectl --context=rahbar apply -f k8s/eval-candidate-job.yaml` |
+| Suite + gate against the live api | `kubectl --context=rahbar apply -f k8s/eval-job.yaml` |
+| Change a threshold, re-apply only the gate (no rebuild) | `kubectl --context=rahbar -n rahbar edit configmap release-gate`, then `kubectl --context=rahbar apply -f k8s/gate-job.yaml` |
+| Gate locally on two result files | `python eval/gate.py <candidate>.json --baseline <baseline>.json` |
+| Release a passed candidate (rolling update, maxUnavailable 0) | set its values in `k8s/overlays/ragops/api-release.yaml`, `kubectl --context=rahbar apply -k k8s/overlays/ragops`, `kubectl --context=rahbar -n rahbar rollout status deployment/api` |
+| Reverse a bad release | `kubectl --context=rahbar -n rahbar rollout undo deployment/api`, then ask a question and `python scripts/trace.py show <id>` (previous collection and embedding version) |
+| Copy results from the PVC | `python scripts/pull_eval_results.py` |
+| Recorded outcome | gate justification `docs/RELEASE-GATE.md`; results `eval/results/cluster/`; release + undo log `eval/results/release-rollback/rollback-log.md` |
+| F5 sample resources during runs, then summarise | `powershell -File scripts/sample_resources.ps1 -Out eval/results/resources/top-samples.txt -Minutes 420`, then `python scripts/summarize_resources.py eval/results/resources/top-samples.txt --out eval/results/resources/f5-resources.json` |
+
+### Part E: drift and coverage
+
+| Step | Command |
+| --- | --- |
+| E1 live query log (42 queries: 28 in-domain, 14 uncovered topics) | `eval/live_queries.jsonl` |
+| E2 coverage vs the golden set (exit 1 below 85% at threshold 0.70) | `python eval/coverage.py --label before` |
+| E3 data drift: ingest Batch B, re-run the suite, compare | `python scripts/ingest_job.py --inbox /corpus-batches/batch-b`, `python scripts/run_eval_job.py k8s/eval-job.yaml --label after-batch-b` (or `python eval/suite.py --label after-batch-b`), `python eval/compare_runs.py <baseline>.json <after-batch-b>.json --out eval/results/drift-batch-b.md` |
+| E4 add questions for the uncovered topics, re-check | `python eval/build_golden.py --with-e4`, then `python eval/coverage.py --label after-e4` (measured 52.4% -> 71.4%). Rebuild with `python eval/build_golden.py` to get back the 38-question set that all recorded runs used; the 48-question set is for the next baseline |
+
+Threshold 0.70: every paraphrase pair in `eval/embedding_pairs.jsonl` scores >= 0.725 and
+every same-domain pair with a different meaning <= 0.579, so 0.70 separates "a reworded
+tested question" from "a different question".
+
+### Part D: observability and traceability
+
+Every `/api/ask` writes one trace record (`api/app/services/trace.py`): trace id, time,
+query, rewritten query, embedding model and digest, collection and index generation,
+retrieved chunks with doc id, version, status and score, filters, post-guardrail order,
+guardrail actions, the exact prompt (messages + sha256), model and parameters, response
+and citations, cache outcome, per-stage latency. It goes to stdout (`kubectl logs`,
+logger `rahbar.trace`) and to `traces-<pod>.jsonl` on the `traces` PVC. The response
+header `X-Trace-Id` returns the id.
+
+| Step | Command |
+| --- | --- |
+| Ask one question (prints the trace id) | `kubectl --context=rahbar -n rahbar port-forward svc/api 8001:8000`, then `python scripts/ask.py "question"` |
+| Copy traces from the volume into `traces/` | `python scripts/trace.py pull` (or `pull --from-logs`) |
+| D2: exact context and prompt for a trace id | `python scripts/trace.py show <trace_id>` |
+| D3: metrics over a time window | `python scripts/trace.py summary --since 2h --out eval/results/trace-summary.json` |
+| One line per trace | `python scripts/trace.py list --since 1d` |
+| Prometheus metrics | `kubectl --context=rahbar -n rahbar port-forward deployment/api 8001:8000`, then open `/metrics` (`rahbar_top1_similarity`, `rahbar_stage_seconds`, `rahbar_answers_total`, `rahbar_injection_flagged_total`, `rahbar_cache_total`) |
+| D4: rail over every live chunk (false positives) | `kubectl ... port-forward svc/chroma 8002:8000`, then `python eval/scan_guardrails.py` |
+
+D4 rails (`api/app/services/guardrails.py`): a retrieved chunk carrying instructions
+aimed at the model is dropped before generation (`drop_passage`); an override attempt
+in the question is flagged. Both are written to the trace and counted.
+
 ```mermaid
 flowchart LR
     Browser --> Ingress

@@ -1,0 +1,57 @@
+# Record the BASELINE: run the Part B suite against the live api and promote the result to
+# /results/baseline.json, which every later gate compares against (Part B/C).
+#   kubectl --context=rahbar -n rahbar delete job eval-baseline --ignore-not-found
+#   kubectl --context=rahbar apply -f k8s/eval-baseline-job.yaml
+#   kubectl --context=rahbar -n rahbar logs -f job/eval-baseline
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eval-baseline
+  namespace: rahbar
+  labels: {app: eval}
+spec:
+  backoffLimit: 0                 # a failing gate must fail the Job, not be retried
+  activeDeadlineSeconds: 10800
+  template:
+    metadata:
+      labels: {app: eval}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: eval
+          image: rahbar-eval:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: MODE, value: baseline}
+            - {name: API_URL, value: "http://api:8000"}
+            - {name: LABEL, value: baseline}
+            - {name: OLLAMA_URL, value: "http://host.minikube.internal:11434"}
+            - {name: RESULTS_DIR, value: /results}
+            - {name: THRESHOLDS, value: /config/gate.yaml}
+            - {name: SUITE_ARGS, value: ""}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: gate, mountPath: /config, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: results
+          persistentVolumeClaim: {claimName: eval-results}
+        - name: gate
+          configMap: {name: release-gate}
+        - name: tmp
+          emptyDir: {sizeLimit: 32Mi}

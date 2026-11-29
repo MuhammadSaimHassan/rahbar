@@ -1,0 +1,13 @@
+# Hand labels for the faithfulness judge (Part B end-to-end), baseline run 20261129T063250Z.
+# Each answer was judged against its retrieved context only (eval/review/judge-label-sheet-trimmed.md),
+# without seeing the LLM judge's verdict.
+labels:
+  o01: {supported: true, by: "Muhammad Hassan"}
+  o03: {supported: false, by: "Muhammad Hassan", note: "The context says prerequisites are specified in the approved curriculum, not in the academic office."}
+  o05: {supported: false, by: "Muhammad Hassan", note: "The context states that failing Theory while passing Lab requires repeating both Theory and Lab."}
+  o07: {supported: true, by: "Muhammad Hassan"}
+  o09: {supported: true, by: "Muhammad Hassan"}
+  o10: {supported: true, by: "Saim Hassan"}
+  v04: {supported: false, by: "Saim Hassan", note: "The context's maximum of two courses applies to summer repeats; it does not establish eligibility or a limit for additional regular-semester courses."}
+  h04: {supported: true, by: "Saim Hassan"}
+  hs-1: {supported: true, by: "Saim Hassan"}

@@ -1,0 +1,33 @@
+Part A2 rollback demo: the same question through the live API before and after
+`python scripts/ingest_job.py --restore grading-page@snapshot-2026-11-04` (2026-11-28,
+minikube profile rahbar, collection rahbar, nomic-embed-text, llama3.2:3b on CPU).
+
+=== BEFORE rollback (active: grading-page@snapshot-2026-12-01, synthetic 60/40 revision) ===
+Q: How much does the final examination contribute to the final grade, according to the grading page?
+A: I couldn't verify an answer against the university sources. Please try again.
+   outcome=fallback generation=59202f9b69bb4daeb6fd72e8b4810d2b seconds=181.8
+   retrieved 0.819 academic-rules-handbook-jun-2026.pdf p24
+   retrieved 0.769 b06-grading-page-2026-12.html p1
+   retrieved 0.756 academic-rules-handbook-jun-2026.pdf p25
+
+=== ROLLBACK (run 20261128T110654Z) ===
+| restored | 1 |
+| chunks_embedded | 0 |
+| chunks_status_changed | 16 |
+- archived grading-page@snapshot-2026-12-01: rolled back to grading-page@snapshot-2026-11-04
+- restored grading-page@snapshot-2026-11-04 to active (no re-embedding)
+
+=== AFTER rollback (active: grading-page@snapshot-2026-11-04) ===
+Q: How much does the final examination contribute to the final grade, according to the grading page?
+A: The final examination will contribute 50% of the total marks to the final grade. [grading-page.html / Academic Grading]
+   cites grading-page.html p1 / Academic Grading
+   outcome=grounded generation=a6f55f887f1d4e45854115afceb77189 seconds=41.0
+   retrieved 0.819 academic-rules-handbook-jun-2026.pdf p24
+   retrieved 0.800 grading-page.html p1
+   retrieved 0.756 academic-rules-handbook-jun-2026.pdf p25
+
+Reading: retrieval switched from the archived-by-rollback December version (b06) to the
+restored November version, with no re-embedding and a new catalog generation (so cached
+answers from the old generation were invalidated). The "before" answer is a generation
+fallback: the 3B model's output failed citation validation, a known A2 limitation, not
+a retrieval problem. Run 20261128T110759Z restored the December version again.

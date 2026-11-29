@@ -1,0 +1,10 @@
+# Suite result files, the promoted baseline and gate decisions (Part F2).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: eval-results
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 512Mi

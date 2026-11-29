@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
-from dataclasses import dataclass
+import time
+from dataclasses import dataclass, field
 from urllib.parse import quote
 
 import httpx
@@ -33,6 +35,12 @@ class Evidence:
     vector: list[float]
     generation: str
     chunks_sha256: str | None = None
+    # For the trace (Part D1): what was searched, with which filter, and what came back.
+    collection: str = ""
+    mode: str | None = None
+    where: dict | None = None
+    metadatas: list[dict] = field(default_factory=list)
+    timings_ms: dict[str, float] = field(default_factory=dict)
 
 
 class ChromaRetriever:
@@ -63,12 +71,17 @@ class ChromaRetriever:
             response.raise_for_status()
             collection = response.json()
             metadata = collection["metadata"]
-            if (metadata.get("embed_model"), metadata.get("dimension"),
-                metadata.get("generation")) != (
+            incremental = metadata.get("mode") == "incremental"
+            generation = active.generation if incremental else metadata.get("generation")
+            if (metadata.get("embed_model"), metadata.get("dimension"), generation) != (
                 settings.embed_model, settings.embed_dimension, active.generation,
             ):
                 raise ValueError("Index metadata does not match the active catalog and embedding pin")
+            chunks_sha256 = (json.loads(raw).get("chunks_sha256") if incremental
+                             else metadata.get("chunks_sha256"))
+            started = time.perf_counter()
             vector = self.embed(question)
+            embedded = time.perf_counter()
             where: dict[str, str | bool] = (
                 {"doc_version": version} if version else {"superseded": False}
             )
@@ -81,6 +94,7 @@ class ChromaRetriever:
             )
             response.raise_for_status()
             result = response.json()
+            searched = time.perf_counter()
         passages = [
             Passage(chunk_id=chunk_id, text=document, source=meta["source"],
                     section=meta["section"], page=meta.get("page"), score=1 - distance)
@@ -89,7 +103,12 @@ class ChromaRetriever:
                 result["distances"][0], strict=True,
             )
         ]
-        return Evidence(passages, vector, active.generation, metadata.get("chunks_sha256"))
+        return Evidence(
+            passages, vector, active.generation, chunks_sha256, collection=active.collection,
+            mode=metadata.get("mode"), where=where, metadatas=list(result["metadatas"][0]),
+            timings_ms={"embed_query": round((embedded - started) * 1000, 1),
+                        "vector_search": round((searched - embedded) * 1000, 1)},
+        )
 
     def embed(self, question: str) -> list[float]:
         settings = self.settings

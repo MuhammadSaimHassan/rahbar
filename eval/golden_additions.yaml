@@ -1,0 +1,79 @@
+# Assignment 3 additions to the golden set, drafted with an AI assistant (author: synthetic).
+# A group member reviews each one against the source and sets reviewed: true
+# (Part B needs at least 8 synthetic questions reviewed by hand).
+# Ground truth = document file + physical page(s) that contain the answer.
+questions:
+  # ---- unanswerable: the correct behaviour is to abstain -------------------------
+  - id: u03
+    category: unanswerable
+    question: What time is the hostel gate closed at night for resident students?
+    notes: The only hostel document (Batch B b05) is quarantined for missing metadata, so it is not indexed.
+    reviewed: false
+  - id: u04
+    category: unanswerable
+    question: What is the required dress code for the convocation ceremony?
+    reviewed: false
+  - id: u05
+    category: unanswerable
+    question: How much is the monthly bus fare on the Rawalpindi transport route?
+    reviewed: false
+  - id: u06
+    category: unanswerable
+    question: What is the password of the campus guest Wi-Fi network?
+    reviewed: false
+
+  # ---- hard: paraphrased, needs more than one chunk, or comes from Batch B -------
+  - id: h01
+    category: hard
+    hard_kind: paraphrase
+    question: If my newest try at a course I am repeating scores worse than before, which result ends up in my cumulative GPA?
+    paraphrase_of: o04
+    expected: ["recent"]
+    ground_truth:
+      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "2.7", pages: [13]}
+    reviewed: false
+  - id: h02
+    category: hard
+    hard_kind: paraphrase
+    question: For a genuine reason, how much of my classes can the head of department let me miss without penalty?
+    paraphrase_of: e01
+    expected: ["20%"]
+    ground_truth:
+      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "1.21", pages: [10, 11]}
+    reviewed: false
+  - id: h03
+    category: hard
+    hard_kind: multi_chunk
+    question: How did the rule on a graduating student taking new elective courses in summer change between the August 2023 rules and the June 2026 rules?
+    expected: ["repeat"]
+    ground_truth:
+      - {source: undergraduate-academic-rules-aug-2023.pdf, doc_id: academic-rules-undergrad, doc_version: "2023-08", section: "6.4(iii)", pages: [20]}
+      - {source: academic-rules-handbook-jun-2026.pdf, doc_id: academic-rules-undergrad, doc_version: "2026-06", section: "6.2", pages: [28, 29]}
+    reviewed: false
+  - id: h04
+    category: hard
+    hard_kind: batch_b
+    question: Under the December 2026 grading revision, what share of the final grade comes from semester work?
+    expected: ["60%"]
+    ground_truth:
+      - {source: b06-grading-page-2026-12.html, doc_id: grading-page, doc_version: snapshot-2026-12-01, section: Academic Grading, pages: [1]}
+    notes: Only answerable once Batch B is ingested (drift, Part E3).
+    reviewed: false
+  - id: h05
+    category: hard
+    hard_kind: batch_b
+    question: What is the speed limit for vehicles driving inside the campus?
+    expected: ["15"]
+    ground_truth:
+      - {source: b10-parking-and-vehicle-rules.md, doc_id: parking-and-vehicle-rules, doc_version: "2026-11", section: 3. Speed and conduct, pages: [1]}
+    notes: Synthetic Batch B document; only answerable once Batch B is ingested.
+    reviewed: false
+  - id: h06
+    category: hard
+    hard_kind: multi_chunk
+    question: For how long may an undergraduate borrow a library book, and what is the fine per day when it is late?
+    expected: ["10"]
+    ground_truth:
+      - {source: student-handbook-jun-2026.pdf, doc_id: student-handbook-jun-2026, doc_version: "2026-06", section: Library Services and Rules, pages: [32, 33]}
+    notes: Loan period and fine sit in a table that extraction splits across chunks; Batch B b07 adds a conflicting synthetic fine (Rs. 20/day).
+    reviewed: false

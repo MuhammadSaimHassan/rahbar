@@ -1,0 +1,90 @@
+{
+  "window": {
+    "traces": 6,
+    "first": "2026-11-28T11:21:30.930+00:00",
+    "last": "2026-11-28T11:25:10.866+00:00"
+  },
+  "top1_similarity": {
+    "n": 6,
+    "min": 0.6929,
+    "p25": 0.78,
+    "median": 0.8185,
+    "p75": 0.8431,
+    "max": 0.8444,
+    "mean": 0.7988,
+    "histogram": {
+      "[0.00,0.50)": 0,
+      "[0.50,0.60)": 0,
+      "[0.60,0.65)": 0,
+      "[0.65,0.70)": 1,
+      "[0.70,0.75)": 0,
+      "[0.75,0.80)": 2,
+      "[0.80,0.85)": 3,
+      "[0.85,0.90)": 0,
+      "[0.90,0.95)": 0,
+      "[0.95,1.00]": 0
+    }
+  },
+  "outcomes": {
+    "abstained": 1,
+    "grounded": 5
+  },
+  "abstention_rate": 0.1667,
+  "fallback_rate": 0.0,
+  "cache": {
+    "lookups": 4,
+    "hits": 1,
+    "hit_rate_of_lookups": 0.25,
+    "hit_rate_of_queries": 0.1667
+  },
+  "latency_ms": {
+    "cache": {
+      "n": 4,
+      "p50": 1.75,
+      "p95": 4.0
+    },
+    "embed_query": {
+      "n": 6,
+      "p50": 197.85,
+      "p95": 1409.175
+    },
+    "generate": {
+      "n": 4,
+      "p50": 60994.95,
+      "p95": 119087.39
+    },
+    "guardrail": {
+      "n": 6,
+      "p50": 0.4,
+      "p95": 2.275
+    },
+    "retrieve": {
+      "n": 6,
+      "p50": 274.5,
+      "p95": 1594.225
+    },
+    "total": {
+      "n": 6,
+      "p50": 42300.85,
+      "p95": 115897.0
+    },
+    "vector_search": {
+      "n": 6,
+      "p50": 43.5,
+      "p95": 188.275
+    }
+  },
+  "injection_flags": {
+    "actions_by_rail": {
+      "retrieval_injection": 1,
+      "input_injection": 1
+    },
+    "queries_with_a_flag": 2
+  },
+  "index_generations": [
+    "8bf3c51bbe3344a585ccc14d10319d77"
+  ],
+  "embedding_versions": [
+    "nomic-embed-text@0a109f422b47"
+  ]
+}

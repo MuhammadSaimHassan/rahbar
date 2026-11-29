@@ -46,7 +46,7 @@ def embed(texts: list[str], settings: IndexerSettings) -> list[list[float]]:
                 try:
                     response = client.post("/api/embed", json={
                         "model": settings.embed_model, "input": [prefix + text for text in batch],
-                        "truncate": False,
+                        "truncate": settings.embed_truncate,
                     })
                     response.raise_for_status()
                     break

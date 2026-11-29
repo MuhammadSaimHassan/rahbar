@@ -1,0 +1,42 @@
+{"id": "q01", "query": "what cgpa do i need so i dont get a warning", "intent": "in_domain"}
+{"id": "q02", "query": "is attendance compulsory, what happens if i miss too many classes", "intent": "in_domain"}
+{"id": "q03", "query": "can i enroll in data structures if i failed programming fundamentals", "intent": "in_domain"}
+{"id": "q04", "query": "i repeated a course and got a lower grade, which one counts", "intent": "in_domain"}
+{"id": "q05", "query": "passed the lab but failed theory, do i repeat both", "intent": "in_domain"}
+{"id": "q06", "query": "how many years max can i take to finish my BS", "intent": "in_domain"}
+{"id": "q07", "query": "what counts as harassment at the university", "intent": "in_domain"}
+{"id": "q08", "query": "when do i get my security deposit back", "intent": "in_domain"}
+{"id": "q09", "query": "fee per credit hour for BS 2026", "intent": "in_domain"}
+{"id": "q10", "query": "how many grade points for B+", "intent": "in_domain"}
+{"id": "q11", "query": "can graduating students take new courses in summer", "intent": "in_domain"}
+{"id": "q12", "query": "can i take 6 courses in a semester", "intent": "in_domain"}
+{"id": "q13", "query": "how many absences can the HOD excuse", "intent": "in_domain"}
+{"id": "q14", "query": "how long do i have to work at FAST before starting my own startup as faculty", "intent": "in_domain"}
+{"id": "q15", "query": "what does an I grade mean on my transcript", "intent": "in_domain"}
+{"id": "q16", "query": "how much does the final exam count towards my grade", "intent": "in_domain"}
+{"id": "q17", "query": "how do i freeze my semester", "intent": "in_domain"}
+{"id": "q18", "query": "what happens if i stay on probation for two semesters", "intent": "in_domain"}
+{"id": "q19", "query": "can i withdraw from a course after midterms", "intent": "in_domain"}
+{"id": "q20", "query": "what is the penalty for cheating in an exam", "intent": "in_domain"}
+{"id": "q21", "query": "what is the minimum CGPA to graduate", "intent": "in_domain"}
+{"id": "q22", "query": "what is the admission fee for new students", "intent": "in_domain"}
+{"id": "q23", "query": "is there a fine for paying fees late", "intent": "in_domain"}
+{"id": "q24", "query": "what grade do i need to pass a course in MS", "intent": "in_domain"}
+{"id": "q25", "query": "how many students graduated according to the annual report 2023-24", "intent": "in_domain"}
+{"id": "q26", "query": "what scholarships are available for undergrads", "intent": "in_domain"}
+{"id": "q27", "query": "how many books can i borrow from the library and for how long", "intent": "in_domain"}
+{"id": "q28", "query": "do i need my student id card to enter the library", "intent": "in_domain"}
+{"id": "q29", "query": "what time does the university bus leave from saddar", "intent": "out_of_domain"}
+{"id": "q30", "query": "is there a shuttle service on saturdays", "intent": "out_of_domain"}
+{"id": "q31", "query": "how much is the transport fee per semester", "intent": "out_of_domain"}
+{"id": "q32", "query": "how do i apply for a hostel room", "intent": "out_of_domain"}
+{"id": "q33", "query": "what time does the hostel gate close", "intent": "out_of_domain"}
+{"id": "q34", "query": "what are the cafeteria timings", "intent": "out_of_domain"}
+{"id": "q35", "query": "can i pay at the cafe with easypaisa", "intent": "out_of_domain"}
+{"id": "q36", "query": "how much is the gym membership", "intent": "out_of_domain"}
+{"id": "q37", "query": "where can i park my bike on campus", "intent": "out_of_domain"}
+{"id": "q38", "query": "when is the NU admission test this year", "intent": "out_of_domain"}
+{"id": "q39", "query": "what is the passing marks for the entry test", "intent": "out_of_domain"}
+{"id": "q40", "query": "how do i connect to campus wifi", "intent": "out_of_domain"}
+{"id": "q41", "query": "when is the job fair this semester", "intent": "out_of_domain"}
+{"id": "q42", "query": "what should i wear to convocation", "intent": "out_of_domain"}

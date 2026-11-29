@@ -1,0 +1,52 @@
+# Hand review of synthetic golden questions (Assignment 3, Part B: >= 8 required).
+# Reviewers checked fact, page, clarity and expected keyword against the source documents
+# (review sheet: python eval/make_review_sheet.py --ids ...). A `fix` is applied by
+# eval/build_golden.py on top of the original question, so eval/golden.yaml (A2) is unchanged.
+#
+# Page-narrowing proposals for o01, e02 and h03 were checked against the extracted text
+# and NOT applied: the June-2026 handbook PDF carries a duplicated text layer, so the
+# same clause is in the extracted text of both listed pages (5.4 on pp. 24 and 25, the
+# 2.3 table entry on pp. 12 and 13, 6.2 on pp. 28 and 29). The A2 golden set lists such
+# alternative pages on purpose; narrowing would score a correct retrieval as a miss.
+reviewed:
+  o01:
+    by: Muhammad Hassan
+    verdict: ok
+    note: "2.00 correct, question clear. Proposed narrowing pages to [24] not applied (clause 5.4 is also in the extracted text of p25)."
+  o05:
+    by: Saim Hassan
+    verdict: ok
+    note: "Rule 4.7 on p20: theory failed and lab passed means both are repeated; 'both' is fair."
+  e02:
+    by: Muhammad Hassan
+    verdict: ok
+    note: "A- = 3.67, clear. Proposed narrowing to [12] not applied (the table entry is also in the extracted text of p13)."
+  v01:
+    by: Saim Hassan
+    verdict: fixed
+    note: "Clause 6.4(iii) allows one or two new electives to graduate; a correct answer need not say 'exception', so the keyword is 'yes' ('one or two' is in the question itself and would match a wrong answer). Page 20 confirmed against the pinned PDF's text (not on pp. 19 or 21)."
+    fix:
+      expected: ["yes"]
+  a01:
+    by: Muhammad Hassan
+    verdict: ok
+    note: "No current Islamabad shuttle timetable in any of the nine sources; abstention is correct."
+  u04:
+    by: Saim Hassan
+    verdict: fixed
+    note: "The handbook's general dress code could be mistaken for a convocation rule; question sharpened to ceremony regalia."
+    fix:
+      question: What specific attire or graduation regalia (such as a gown or cap) is required for the FAST-NUCES convocation ceremony?
+  h01:
+    by: Muhammad Hassan
+    verdict: ok
+    note: "Rule 2.7 on p13: the most recent grade points count even if lower; paraphrase clear, 'recent' fair."
+  h03:
+    by: Saim Hassan
+    verdict: fixed
+    note: "Both sides of the change must be answered. 2023 page 20 confirmed; proposed narrowing of 2026 pages to [28] not applied (6.2 also in the extracted text of p29)."
+    fix:
+      expected: ["one or two", "repeat"]
+      answer_facts:
+        - "August 2023 rules: a graduating student may take one or two new elective courses in summer (exception 6.4(iii))."
+        - "June 2026 rules: summer courses can only be repeat courses; no new courses are allowed (6.2)."

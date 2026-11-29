@@ -1,0 +1,58 @@
+# Scheduled re-ingestion (Part F2): verifies and incrementally applies whatever is in
+# the image corpus and the lake inbox. Unchanged documents embed zero chunks.
+# One-off runs use the Job manifests in k8s/jobs/ (kubectl create -f ...).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingest
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Asia/Karachi
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 7200
+      template:
+        metadata:
+          labels: {app: indexer, role: ingest}
+        spec:
+          serviceAccountName: indexer
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: ingest
+              image: rahbar-indexer:corpus-ragops
+              imagePullPolicy: IfNotPresent
+              command: [python, -m, pipeline.ingest]
+              args: [--inbox, /corpus, --inbox, /data/lake/inbox]
+              envFrom:
+                - configMapRef: {name: rahbar-config}
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 256Mi
+                limits:
+                  cpu: "2"
+                  memory: 1Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                - {name: lake, mountPath: /data/lake}
+                - {name: tmp, mountPath: /tmp}
+          volumes:
+            - name: lake
+              persistentVolumeClaim: {claimName: lake}
+            - name: tmp
+              emptyDir: {sizeLimit: 256Mi}

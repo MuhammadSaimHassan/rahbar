@@ -127,7 +127,8 @@ def fetch(force: bool) -> int:
                     continue
                 print(f"  have    {old['file']}")
                 entries.append({**old, "doc_version": doc.get("doc_version", "unknown"),
-                                "superseded": bool(doc.get("superseded", False))})
+                                "superseded": bool(doc.get("superseded", False)),
+                                "doc_id": doc.get("doc_id") or slug(name)})
                 continue
             print(f"  fetch   {name}")
             try:
@@ -162,6 +163,7 @@ def fetch(force: bool) -> int:
                     "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     "doc_version": doc.get("doc_version", "unknown"),
                     "superseded": bool(doc.get("superseded", False)),
+                    "doc_id": doc.get("doc_id") or slug(name),
                 })
                 print(f"          {file}, {len(response.content):,} bytes")
             except Exception as exc:  # report every failure, keep going

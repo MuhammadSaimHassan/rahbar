@@ -36,6 +36,7 @@ class HostedProvider:
                     "json_schema": {"name": "rahbar_answer", "strict": True, "schema": strict_schema()},
                 },
                 "temperature": settings.temperature,
+                "seed": settings.seed,
                 "stream": False,
             },
             timeout=settings.generation_timeout,

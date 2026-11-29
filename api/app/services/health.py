@@ -66,8 +66,11 @@ class DependencyHealth:
                 else:
                     checks["embedding_pin"] = "ok"
                 if active.generation != "bootstrap":
+                    # Incremental (RAGOps) collections change in place; the catalog's
+                    # generation only versions the cache, so it is not in the metadata.
                     checks["index_catalog"] = (
                         "ok" if metadata.get("generation") == active.generation
+                        or metadata.get("mode") == "incremental"
                         else "collection generation differs from catalog"
                     )
                 count = client.get(f"{base}/{quote(collection['id'], safe='')}/count")

@@ -1,0 +1,21 @@
+# What the LIVE api Deployment serves (Part C3/F3). These values are in the pod template,
+# so changing them is a rolling update (maxUnavailable: 0, watched with
+# `kubectl rollout status deployment/api`) and `kubectl rollout undo deployment/api`
+# returns to the previous collection and embedding model.
+# Release a candidate that passed the gate by copying its values here and applying the overlay.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  template:
+    metadata:
+      annotations:
+        rahbar/release: baseline-400-50
+    spec:
+      containers:
+        - name: api
+          env:
+            - {name: CHROMA_COLLECTION, value: rahbar}
+            - {name: EMBED_MODEL, value: nomic-embed-text}
+            - {name: EMBED_DIMENSION, value: "768"}

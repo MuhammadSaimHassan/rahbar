@@ -1,0 +1,745 @@
+{
+  "run_id": "20261128T110102Z",
+  "operation": "ingest /corpus-batches/batch-b",
+  "collection": "rahbar",
+  "embed_model": "nomic-embed-text",
+  "chunk_size": 400,
+  "chunk_overlap": 50,
+  "near_duplicate_threshold": 0.95,
+  "generation": "0cda3f11e92d447eb92205c6edc03296",
+  "stats": {
+    "files_seen": 12,
+    "unchanged": 0,
+    "accepted": 5,
+    "archived": 0,
+    "quarantined": 7,
+    "previously_quarantined": 0,
+    "replaced": 0,
+    "superseded_now": 1,
+    "deleted_documents": 0,
+    "restored": 0,
+    "chunks_embedded": 32,
+    "chunks_deleted": 0,
+    "chunks_status_changed": 8
+  },
+  "verification": [
+    {
+      "file": "b01-grading-policy-mirror.html",
+      "doc_key": "grading-policy-mirror@2026-11",
+      "sha256": "66a995b4d8474e914d37bfa14755a5361f47327d5a7314f9b7ec15d9b6176e6e",
+      "title": "Grading Policy (mirror copy)",
+      "synthetic": false,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3942 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of grading-policy-mirror"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of grading-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "3942 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of grading-policy-mirror"
+        },
+        {
+          "name": "uniqueness",
+          "passed": false,
+          "reason": "exact duplicate of grading-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b01-grading-policy-mirror.html"
+    },
+    {
+      "file": "b02-fees-2026-copy.html",
+      "doc_key": "fees-shared-copy@2026-11",
+      "sha256": "ec8872ae77cac7e96e20e6979933f36b00aaeb0ab3f668a2116e521c655e7b90",
+      "title": "Fee Structure 2026 (shared drive copy)",
+      "synthetic": false,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3059 chars, 100% clean, 99% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of fees-shared-copy"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "exact duplicate of fee-structure-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "3059 chars, 100% clean, 99% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of fees-shared-copy"
+        },
+        {
+          "name": "uniqueness",
+          "passed": false,
+          "reason": "exact duplicate of fee-structure-page@snapshot-2026-11-04 (same file sha256)"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b02-fees-2026-copy.html"
+    },
+    {
+      "file": "b03-academic-rules-summary.md",
+      "doc_key": "academic-rules-summary@2026-09",
+      "sha256": "f4b8d7ded3eef4669ce192dab51e947d24098afbdc5f3e0410b1ccd4e5c223ce",
+      "title": "Summary of Academic Rules",
+      "synthetic": false,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "17521 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-09, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of academic-rules-summary"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "near-duplicate of prospectus-2026-academic-rules-and-regulations@2026 (cosine 0.992 >= 0.95)"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "17521 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-09, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of academic-rules-summary"
+        },
+        {
+          "name": "uniqueness",
+          "passed": false,
+          "reason": "near-duplicate of prospectus-2026-academic-rules-and-regulations@2026 (cosine 0.992 >= 0.95)"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b03-academic-rules-summary.md"
+    },
+    {
+      "file": "b04-start-ups-policy.pdf",
+      "doc_key": "start-ups-policy-reupload@2022-05",
+      "sha256": "5eeea65b643020e4de23ba3238edbf99b7f10427e8dd160943f3b83b7d9decfb",
+      "title": "Faculty Entrepreneurship and Technical Start-ups Policy (re-upload)",
+      "synthetic": false,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "extraction failed: PdfminerException: Unexpected EOF"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: page count; truncated: 1,549,123 bytes on disk, 3,872,809 declared; truncated: PDF has no %%EOF trailer"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of start-ups-policy-reupload"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": false,
+          "reason": "extraction failed: PdfminerException: Unexpected EOF"
+        },
+        {
+          "name": "completeness",
+          "passed": false,
+          "reason": "missing metadata: page count; truncated: 1,549,123 bytes on disk, 3,872,809 declared; truncated: PDF has no %%EOF trailer"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of start-ups-policy-reupload"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b04-start-ups-policy.pdf"
+    },
+    {
+      "file": "b05-hostel-rules.md",
+      "doc_key": "hostel-rules@unversioned",
+      "sha256": "bd7ede4fe3f35d226855dc83cbe8bcdea3778d38655eb005ec2569bd2bfcdcbb",
+      "title": "Hostel Rules",
+      "synthetic": true,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "989 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing metadata: source, doc_version"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "not compared: document has no version"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest academic-rules-undergrad@2026-06 at 0.754"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "989 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": false,
+          "reason": "missing metadata: source, doc_version"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "not compared: document has no version"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no duplicate; closest academic-rules-undergrad@2026-06 at 0.754"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b05-hostel-rules.md"
+    },
+    {
+      "file": "b06-grading-page-2026-12.html",
+      "doc_key": "grading-page@snapshot-2026-12-01",
+      "sha256": "39ebbe26aebbf0934b9ad481b087806987bf62523bc818c0db3f4802c759bfbf",
+      "title": "Grading page (synthetic Dec 2026 revision)",
+      "synthetic": true,
+      "action": "accept",
+      "supersedes": [
+        "grading-page@snapshot-2026-11-04"
+      ],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "4054 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version snapshot-2026-12-01, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "newest version; supersedes grading-page@snapshot-2026-11-04"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest prospectus-2026-academic-rules-and-regulations@2026 at 0.908"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "4054 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version snapshot-2026-12-01, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "newest version; supersedes grading-page@snapshot-2026-11-04"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no duplicate; closest prospectus-2026-academic-rules-and-regulations@2026 at 0.908"
+        }
+      ]
+    },
+    {
+      "file": "b07-library-services.md",
+      "doc_key": "library-services@2026-10",
+      "sha256": "5d372a1c1adbab5e77efe501d3334578e5e02180b0e16df27aed8add267bdfb6",
+      "title": "Library Services (synthetic)",
+      "synthetic": true,
+      "action": "accept",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "1185 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-10, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of library-services"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest fee-structure-page@snapshot-2026-11-04 at 0.763"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "1185 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-10, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of library-services"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no duplicate; closest fee-structure-page@snapshot-2026-11-04 at 0.763"
+        }
+      ]
+    },
+    {
+      "file": "b08-scanned-circular.txt",
+      "doc_key": "scanned-circular@2026-10",
+      "sha256": "8f171997a72a1191c3c7361d2ae21068e5a32c0ea4dc425cde8ddbe2563a0442",
+      "title": "Scanned circular (bad OCR)",
+      "synthetic": true,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "garbled: only 84% normal characters"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-10, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of scanned-circular"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": false,
+          "reason": "garbled: only 84% normal characters"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-10, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of scanned-circular"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b08-scanned-circular.txt"
+    },
+    {
+      "file": "b09-empty-notice.md",
+      "doc_key": "empty-notice@2026-11",
+      "sha256": "2bedbeb24e19b18d29b619f570f3892ad8106c373a1b4f06d70d7ea6df0e228c",
+      "title": "Notice (draft)",
+      "synthetic": true,
+      "action": "quarantine",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "empty: 68 characters of text"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of empty-notice"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": false,
+          "reason": "empty: 68 characters of text"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of empty-notice"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no exact duplicate; near-duplicate not evaluated (no usable text)"
+        }
+      ],
+      "lake_path": "quarantine/20261128T110102Z/b09-empty-notice.md"
+    },
+    {
+      "file": "b10-parking-and-vehicle-rules.md",
+      "doc_key": "parking-and-vehicle-rules@2026-11",
+      "sha256": "f044682165418ab10567e9095ee967160f7365d7b0dbf97afcf44b6b996d84a7",
+      "title": "Campus Parking and Vehicle Rules (synthetic)",
+      "synthetic": true,
+      "action": "accept",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "1445 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of parking-and-vehicle-rules"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest prospectus-2026-academic-rules-and-regulations@2026 at 0.766"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "1445 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of parking-and-vehicle-rules"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no duplicate; closest prospectus-2026-academic-rules-and-regulations@2026 at 0.766"
+        }
+      ]
+    },
+    {
+      "file": "b11-cafeteria-guidelines.md",
+      "doc_key": "cafeteria-guidelines@2026-11",
+      "sha256": "526b788a1574f5a3425d777ea3781d986d5e0bbd47f97925d4ec0535390152c2",
+      "title": "Cafeteria Guidelines (synthetic)",
+      "synthetic": true,
+      "action": "accept",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "1119 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of cafeteria-guidelines"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest library-services@2026-10 at 0.802"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "1119 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of cafeteria-guidelines"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no duplicate; closest library-services@2026-10 at 0.802"
+        }
+      ]
+    },
+    {
+      "file": "b12-sports-complex-rules.md",
+      "doc_key": "sports-complex-rules@2026-11",
+      "sha256": "5ed90ed685aee0ef70ddc33ce8cfe3dd69582be05043a8fabd2d91402bf7d02b",
+      "title": "Sports Complex Rules (synthetic)",
+      "synthetic": true,
+      "action": "accept",
+      "supersedes": [],
+      "replaces": null,
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "1178 chars, 100% clean, 100% word-like"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "no other version of sports-complex-rules"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "no duplicate; closest library-services@2026-10 at 0.813"
+        }
+      },
+      "checks_list": [
+        {
+          "name": "quality",
+          "passed": true,
+          "reason": "1178 chars, 100% clean, 100% word-like"
+        },
+        {
+          "name": "completeness",
+          "passed": true,
+          "reason": "source, title, version 2026-11, 1 page(s)"
+        },
+        {
+          "name": "recency",
+          "passed": true,
+          "reason": "no other version of sports-complex-rules"
+        },
+        {
+          "name": "uniqueness",
+          "passed": true,
+          "reason": "no duplicate; closest library-services@2026-10 at 0.813"
+        }
+      ]
+    }
+  ],
+  "events": [
+    "archived grading-page@snapshot-2026-11-04: superseded by grading-page@snapshot-2026-12-01"
+  ],
+  "audit": {
+    "documents": [
+      {
+        "doc_key": "academic-rules-undergrad@2023-08",
+        "manifest_status": "archived",
+        "chunks_in_store": 127,
+        "chunks_in_manifest": 127,
+        "store_status": "archived=127"
+      },
+      {
+        "doc_key": "academic-rules-undergrad@2026-06",
+        "manifest_status": "active",
+        "chunks_in_store": 291,
+        "chunks_in_manifest": 291,
+        "store_status": "active=291"
+      },
+      {
+        "doc_key": "annual-report-2019-20@2019-20",
+        "manifest_status": "active",
+        "chunks_in_store": 44,
+        "chunks_in_manifest": 44,
+        "store_status": "active=44"
+      },
+      {
+        "doc_key": "annual-report-2023-24@2023-24",
+        "manifest_status": "active",
+        "chunks_in_store": 314,
+        "chunks_in_manifest": 314,
+        "store_status": "active=314"
+      },
+      {
+        "doc_key": "cafeteria-guidelines@2026-11",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "faculty-entrepreneurship-and-technical-start-ups-policy@2022-05",
+        "manifest_status": "active",
+        "chunks_in_store": 21,
+        "chunks_in_manifest": 21,
+        "store_status": "active=21"
+      },
+      {
+        "doc_key": "fee-structure-page@snapshot-2026-11-04",
+        "manifest_status": "active",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "active=8"
+      },
+      {
+        "doc_key": "grading-page@snapshot-2026-11-04",
+        "manifest_status": "archived",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "archived=8"
+      },
+      {
+        "doc_key": "grading-page@snapshot-2026-12-01",
+        "manifest_status": "active",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "active=8"
+      },
+      {
+        "doc_key": "library-services@2026-10",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "parking-and-vehicle-rules@2026-11",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "prospectus-2026-academic-rules-and-regulations@2026",
+        "manifest_status": "active",
+        "chunks_in_store": 15,
+        "chunks_in_manifest": 15,
+        "store_status": "active=15"
+      },
+      {
+        "doc_key": "sports-complex-rules@2026-11",
+        "manifest_status": "active",
+        "chunks_in_store": 6,
+        "chunks_in_manifest": 6,
+        "store_status": "active=6"
+      },
+      {
+        "doc_key": "student-handbook-jun-2026@2026-06",
+        "manifest_status": "active",
+        "chunks_in_store": 122,
+        "chunks_in_manifest": 122,
+        "store_status": "active=122"
+      }
+    ],
+    "orphans": [],
+    "mismatched": [],
+    "collection_count": 982
+  },
+  "seconds": 51.1
+}

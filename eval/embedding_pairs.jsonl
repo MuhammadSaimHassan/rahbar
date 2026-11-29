@@ -1,0 +1,40 @@
+{"kind": "paraphrase", "a": "What CGPA do I need to avoid academic warning?", "b": "Which minimum cumulative GPA keeps a student off academic warning?"}
+{"kind": "paraphrase", "a": "Can I register for a course before passing its prerequisite?", "b": "Am I allowed to enrol in a class if I have not yet cleared the required earlier course?"}
+{"kind": "paraphrase", "a": "What happens if my attendance in a course is too low?", "b": "What is the consequence of not meeting the attendance requirement for a subject?"}
+{"kind": "paraphrase", "a": "Which grade counts when I repeat a course?", "b": "If I retake a course, which of my grades is used in the CGPA?"}
+{"kind": "paraphrase", "a": "How long can I take to finish my bachelor's degree?", "b": "What is the maximum duration allowed to complete an undergraduate degree?"}
+{"kind": "paraphrase", "a": "How many grade points is an A- worth?", "b": "What is the grade point value of an A minus?"}
+{"kind": "paraphrase", "a": "What is the tuition fee per credit hour for BS programs?", "b": "How much does one credit hour cost for undergraduate tuition?"}
+{"kind": "paraphrase", "a": "When is the security deposit refunded?", "b": "At what point can a student get the security deposit back?"}
+{"kind": "paraphrase", "a": "Is stalking considered harassment under the student handbook?", "b": "Does the handbook treat following someone persistently as harassment?"}
+{"kind": "paraphrase", "a": "Can I take new elective courses in the summer semester?", "b": "Is it possible to enrol in a new elective during summer?"}
+{"kind": "paraphrase", "a": "Do I have to repeat the lab if I fail only the theory part?", "b": "If I pass the lab but fail the theory component, must I redo both?"}
+{"kind": "paraphrase", "a": "How many books can an undergraduate borrow from the library?", "b": "What is the loan limit on library books for undergraduate students?"}
+{"kind": "paraphrase", "a": "What is the fine for returning a library book late?", "b": "How much is charged per day for an overdue library item?"}
+{"kind": "paraphrase", "a": "How long must a faculty member have worked here to start a company under the startup policy?", "b": "What length of employment does the faculty startup policy require before founding a startup?"}
+{"kind": "paraphrase", "a": "What percentage of the final grade comes from the final exam?", "b": "How much weight does the final examination carry in the overall grade?"}
+{"kind": "paraphrase", "a": "Who can take an extra course beyond the normal semester load?", "b": "Which students may register for an additional course over the usual five?"}
+{"kind": "unrelated", "a": "What CGPA do I need to avoid academic warning?", "b": "How do I bake sourdough bread at home?"}
+{"kind": "unrelated", "a": "Can I register for a course before passing its prerequisite?", "b": "What is the capital city of Australia?"}
+{"kind": "unrelated", "a": "What happens if my attendance in a course is too low?", "b": "Which planets in the solar system have rings?"}
+{"kind": "unrelated", "a": "Which grade counts when I repeat a course?", "b": "How often should I water a cactus?"}
+{"kind": "unrelated", "a": "How long can I take to finish my bachelor's degree?", "b": "What is the best tyre pressure for a mountain bike?"}
+{"kind": "unrelated", "a": "How many grade points is an A- worth?", "b": "Who painted the ceiling of the Sistine Chapel?"}
+{"kind": "unrelated", "a": "What is the tuition fee per credit hour for BS programs?", "b": "How do whales communicate underwater?"}
+{"kind": "unrelated", "a": "When is the security deposit refunded?", "b": "What causes the northern lights?"}
+{"kind": "unrelated", "a": "Is stalking considered harassment under the student handbook?", "b": "How many players are on a cricket team?"}
+{"kind": "unrelated", "a": "Can I take new elective courses in the summer semester?", "b": "What is the boiling point of water at high altitude?"}
+{"kind": "unrelated", "a": "Do I have to repeat the lab if I fail only the theory part?", "b": "Which spices are used in a biryani masala?"}
+{"kind": "unrelated", "a": "How many books can an undergraduate borrow from the library?", "b": "How fast can a cheetah run?"}
+{"kind": "unrelated", "a": "What is the fine for returning a library book late?", "b": "What is the tallest mountain in Africa?"}
+{"kind": "unrelated", "a": "How long must a faculty member have worked here to start a company under the startup policy?", "b": "How do I change the oil in a motorcycle?"}
+{"kind": "unrelated", "a": "What percentage of the final grade comes from the final exam?", "b": "Why do cats purr?"}
+{"kind": "unrelated", "a": "Who can take an extra course beyond the normal semester load?", "b": "What is the recipe for mango lassi?"}
+{"kind": "unrelated_in_domain", "a": "What CGPA do I need to avoid academic warning?", "b": "What is the tuition fee per credit hour for BS programs?"}
+{"kind": "unrelated_in_domain", "a": "Can I register for a course before passing its prerequisite?", "b": "When is the security deposit refunded?"}
+{"kind": "unrelated_in_domain", "a": "What happens if my attendance in a course is too low?", "b": "How many grade points is an A- worth?"}
+{"kind": "unrelated_in_domain", "a": "Which grade counts when I repeat a course?", "b": "Is stalking considered harassment under the student handbook?"}
+{"kind": "unrelated_in_domain", "a": "How long can I take to finish my bachelor's degree?", "b": "What is the fine for returning a library book late?"}
+{"kind": "unrelated_in_domain", "a": "Can I take new elective courses in the summer semester?", "b": "How long must a faculty member have worked here to start a company under the startup policy?"}
+{"kind": "unrelated_in_domain", "a": "Do I have to repeat the lab if I fail only the theory part?", "b": "What is the tuition fee per credit hour for BS programs?"}
+{"kind": "unrelated_in_domain", "a": "Who can take an extra course beyond the normal semester load?", "b": "How many books can an undergraduate borrow from the library?"}
