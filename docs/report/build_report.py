@@ -486,14 +486,26 @@ p("See the table in Section 8: the CronJob/Job carries ingestion and is the only
 # ------------------------------------------------------- contribution ---
 h("10. Contribution and AI statement")
 table(["Member", "Contribution"], [
-    ["Muhammad Hassan (24I-3161)", "[to be filled in by the group]"],
-    ["Saim Hassan (24I-3159)", "[to be filled in by the group]"],
+    ["Muhammad Hassan (24I-3161)",
+     "Parts A, D and F: data lake, verification checks and the Batch B test files; incremental updates, "
+     "archive and rollback; tracing, guardrails and the trace tool; the minikube cluster, manifests, Jobs and "
+     "resource measurements (the cluster ran on his laptop, so he ran all cluster jobs for the group). Wrote "
+     "golden questions hs-1 to hs-4; hand-labelled judge answers o01-o09."],
+    ["Saim Hassan (24I-3159)",
+     "Parts B, C and E: golden set design and review of the synthetic questions, the three-level test suite and "
+     "judge, the release gate thresholds and the candidate experiments (chunk 300, all-minilm); the live query "
+     "log, coverage and drift analysis and the E4 questions; owner of the A2 repository. Wrote golden questions "
+     "ss-1 to ss-4; hand-labelled judge answers o10, v04, h04, hs-1."],
 ], [2.0, 4.9], 9)
-p("AI statement: [to be written by the group, 2-3 lines]. Suggested facts to include: an AI coding "
-  "assistant (Claude) wrote most of the code, manifests and tests under our direction and drafted this "
-  "report from our result files; the A2 golden questions were written with Codex; an AI tool helped format "
-  "and check our 8 hand-written questions and our reviews; we checked every number against our own runs.",
+p("Both members reviewed the results and the report together. All work was run on one machine (Muhammad's), "
+  "because the cluster with local models could not run on Saim's device, so most commits come from one account.",
   size=10)
+p("AI statement: we used an AI coding assistant (Claude, in Claude Code) throughout. Under our direction it "
+  "wrote most of the code, Kubernetes manifests and tests, ran the experiments on our cluster, rendered the "
+  "appendix screenshots from the real command output, and drafted this report from our result files. We chose "
+  "the design and the experiments, wrote the 8 human golden questions and the 8 reviews (an AI tool helped "
+  "format them), hand-labelled the judge answers, and checked the reported numbers against our result files. "
+  "The A2 golden questions were written with Codex.", size=10)
 
 # ----------------------------------------------------------- appendix ---
 doc.add_page_break()
