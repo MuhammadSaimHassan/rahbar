@@ -497,23 +497,34 @@ p("AI statement: [to be written by the group, 2-3 lines]. Suggested facts to inc
 
 # ----------------------------------------------------------- appendix ---
 doc.add_page_break()
-h("Appendix: screenshots (each shows the command and its output)")
-for label, what in [
-    ("A1", "verification report for batch B: python scripts/ingest_job.py --inbox /corpus-batches/batch-b"),
-    ("A2", "second ingestion on the unchanged corpus: python scripts/ingest_job.py --inbox /corpus (0 embedded)"),
-    ("B", "evaluation summary, all three levels: kubectl logs job/eval-baseline"),
-    ("C1", "release gate failing: kubectl logs job/eval-candidate (all-minilm)"),
-    ("C2", "release gate for chunk 300 (FAIL on faithfulness only): kubectl logs job/eval-candidate"),
-    ("D1", "one full trace record: kubectl logs <api pod> | findstr rahbar.trace"),
-    ("D2", "trace tool rebuilding the prompt: python scripts/trace.py show <trace_id>"),
-    ("E", "coverage before and after the new questions: python eval/coverage.py"),
-    ("F1", "kubectl get all,pvc,configmap,cronjob,job -n rahbar"),
-    ("F2", "logs of a completed ingestion Job and a completed evaluation Job"),
-    ("F3", "gate result changing after a ConfigMap edit: kubectl apply -f k8s/gate-job.yaml, before and after"),
-    ("F4", "kubectl rollout status and kubectl rollout undo deployment/api, then a trace with the previous collection"),
+h("Appendix: screenshots (each shows the command and its real output)")
+p("Rendered from the captured output of each command on our cluster (scripts/render_terminal.py; long outputs "
+  "are cut with a visible '... N more lines' marker). Image files: docs/report/screenshots/.", size=9)
+SHOTS = ROOT / "docs" / "report" / "screenshots"
+for label, what, image in [
+    ("A1", "verification of batch B (report written by the ingestion Job run with --inbox /corpus-batches/batch-b)", "A1-batch-b-verification.png"),
+    ("A2", "second ingestion on the unchanged corpus: python scripts/ingest_job.py --inbox /corpus (0 embedded)", "A2-unchanged-corpus-0-embedded.png"),
+    ("B", "evaluation summary, all three levels: kubectl logs job/eval-baseline", "B-eval-baseline-three-levels.png"),
+    ("C1", "release gate failing for the all-minilm candidate: kubectl logs job/eval-candidate", "C1-gate-fail-minilm.png"),
+    ("C2", "release gate for the chunk-300 candidate (FAIL on faithfulness only): python eval/gate.py", "C2-gate-chunk300.png"),
+    ("D1", "one full trace record from the API pod's logs", "D1-trace-record-from-logs.png"),
+    ("D2", "trace tool rebuilding the prompt and verifying its hash: python scripts/trace.py show <trace_id>", "D2-trace-show-rebuilds-prompt.png"),
+    ("E1", "coverage before the new questions: python eval/coverage.py --label before (exit 1)", "E1-coverage-before.png"),
+    ("E2", "coverage after adding the E4 questions: python eval/coverage.py --label after-e4", "E2-coverage-after-e4.png"),
+    ("F1", "kubectl get all,pvc,configmap,cronjob,job -n rahbar", "F1-cluster-objects.png"),
+    ("F2a", "a completed ingestion Job and its logs", "F2a-ingestion-job-logs.png"),
+    ("F2b", "a completed evaluation Job's logs", "F2b-evaluation-job-logs.png"),
+    ("F3", "gate result changing from PASS to FAIL after a ConfigMap edit, no rebuild", "F3-configmap-edit-changes-gate.png"),
+    ("F4", "release through the pod template, kubectl rollout status and kubectl rollout undo deployment/api", "F4-rollout-and-undo.png"),
 ]:
     p(what, bold_prefix=f"{label}: ", size=9.5)
-    p("[paste screenshot]", size=9)
+    if (SHOTS / image).exists():
+        from PIL import Image as _Image
+        with _Image.open(SHOTS / image) as im:
+            tall = im.height / im.width * 6.6 > 9.2
+        doc.add_picture(str(SHOTS / image), **({"height": Inches(9.2)} if tall else {"width": Inches(6.6)}))
+    else:
+        p(pending(f"screenshot {image}"), size=9)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 doc.save(OUT)
