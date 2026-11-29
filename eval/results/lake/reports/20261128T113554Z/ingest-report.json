@@ -1,0 +1,100 @@
+{
+  "run_id": "20261128T113554Z",
+  "operation": "delete cafeteria-guidelines",
+  "collection": "rahbar",
+  "embed_model": "nomic-embed-text",
+  "chunk_size": 400,
+  "chunk_overlap": 50,
+  "near_duplicate_threshold": 0.95,
+  "generation": "d82b1647063143b9afbe97411d000423",
+  "stats": {
+    "files_seen": 0,
+    "unchanged": 0,
+    "accepted": 0,
+    "archived": 0,
+    "quarantined": 0,
+    "previously_quarantined": 0,
+    "replaced": 0,
+    "superseded_now": 0,
+    "deleted_documents": 1,
+    "restored": 0,
+    "chunks_embedded": 0,
+    "chunks_deleted": 6,
+    "chunks_status_changed": 0
+  },
+  "verification": [],
+  "events": [
+    "deleted cafeteria-guidelines@2026-11: 6 chunks before, 0 after"
+  ],
+  "audit": {
+    "documents": [
+      {
+        "doc_key": "academic-rules-undergrad@2023-08",
+        "manifest_status": "archived",
+        "chunks_in_store": 127,
+        "chunks_in_manifest": 127,
+        "store_status": "archived=127"
+      },
+      {
+        "doc_key": "academic-rules-undergrad@2026-06",
+        "manifest_status": "active",
+        "chunks_in_store": 291,
+        "chunks_in_manifest": 291,
+        "store_status": "active=291"
+      },
+      {
+        "doc_key": "annual-report-2019-20@2019-20",
+        "manifest_status": "active",
+        "chunks_in_store": 44,
+        "chunks_in_manifest": 44,
+        "store_status": "active=44"
+      },
+      {
+        "doc_key": "annual-report-2023-24@2023-24",
+        "manifest_status": "active",
+        "chunks_in_store": 314,
+        "chunks_in_manifest": 314,
+        "store_status": "active=314"
+      },
+      {
+        "doc_key": "faculty-entrepreneurship-and-technical-start-ups-policy@2022-05",
+        "manifest_status": "active",
+        "chunks_in_store": 21,
+        "chunks_in_manifest": 21,
+        "store_status": "active=21"
+      },
+      {
+        "doc_key": "fee-structure-page@snapshot-2026-11-04",
+        "manifest_status": "active",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "active=8"
+      },
+      {
+        "doc_key": "grading-page@snapshot-2026-11-04",
+        "manifest_status": "active",
+        "chunks_in_store": 8,
+        "chunks_in_manifest": 8,
+        "store_status": "active=8"
+      },
+      {
+        "doc_key": "prospectus-2026-academic-rules-and-regulations@2026",
+        "manifest_status": "active",
+        "chunks_in_store": 15,
+        "chunks_in_manifest": 15,
+        "store_status": "active=15"
+      },
+      {
+        "doc_key": "student-handbook-jun-2026@2026-06",
+        "manifest_status": "active",
+        "chunks_in_store": 122,
+        "chunks_in_manifest": 122,
+        "store_status": "active=122"
+      }
+    ],
+    "orphans": [],
+    "mismatched": [],
+    "collection_count": 950
+  },
+  "seconds": 1.8
+}

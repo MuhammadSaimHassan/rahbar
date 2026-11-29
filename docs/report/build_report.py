@@ -300,10 +300,18 @@ p("Judge: llama3.2:3b with temperature 0 and seed 42 lists each claim with a quo
   + (f"Hand labels on {agreement['labelled']} answers: agreement {fmt(agreement['agreement'], pct=True)}, "
      f"Cohen's kappa {fmt(agreement['cohen_kappa'])}." if agreement else
      pending("hand labels for >= 8 judge answers (eval/judge_labels.yaml)")), size=10)
-p("Stochasticity: " + (stoch.split("\n\n", 1)[0] if stoch else pending("baseline run 2 comparison"))
-  + " Fixed seeds: LLM_SEED=42 for generation, 42 for typos and the judge; embeddings are bit-identical "
-  "(determinism above). Remaining variation comes from CPU timing (latency) and from timeouts: a "
-  "generation that exceeds 90 s on one run but not the other changes an answer into a fallback.", size=10)
+if base and run2:
+    e1, e2 = base["end_to_end"]["summary"], run2["end_to_end"]["summary"]
+    p(f"Stochasticity (eval/results/stochasticity.md): the full suite was run twice on the same index with "
+      f"fixed seeds (LLM_SEED=42 for generation, 42 for typos and the judge). Every component and end-to-end "
+      f"metric was identical (recall@5 {fmt(get(base, 'component.summary.recall@5'))} both times, faithfulness "
+      f"{fmt(e1['faithfulness'])} both times, the same retrieved documents and pages for every question); 37 of "
+      f"38 answers were word-for-word identical (o01 was reworded). Only timing varied: p95 "
+      f"{fmt(e1['latency_s']['p95'], 1)} vs {fmt(e2['latency_s']['p95'], 1)} s, embedding "
+      f"{fmt(base['module']['embed_ms_per_chunk']['mean'], 0)} vs {fmt(run2['module']['embed_ms_per_chunk']['mean'], 0)} "
+      f"ms per chunk (CPU contention on the laptop). Embeddings are bit-identical (determinism above).", size=10)
+else:
+    p("Stochasticity: " + pending("baseline run 2 comparison"), size=10)
 
 # ------------------------------------------------------------------ C ---
 h("5. Part C: change experiment, release gate and roll-out")
@@ -321,8 +329,9 @@ table(["Run", "Collection", "recall@5", "nDCG@5", "faithful", "answered", "absta
 gate_rules = ["recall@5 >= baseline - 0.02 (the assignment's example)", "nDCG@5 >= baseline - 0.05",
               "faithfulness >= 0.5", "abstention correctness >= baseline", "citation validity >= 0.95",
               "p95 latency <= 240 s", "answered rate >= baseline - 0.10"]
-p("Gate (ConfigMap release-gate, eval/gate.py): " + "; ".join(gate_rules) + ". Justification: recall and "
-  "nDCG allow the run-to-run noise we measured; faithfulness 0.5 sits below the baseline's value but "
+p("Gate (ConfigMap release-gate, eval/gate.py): " + "; ".join(gate_rules) + ". Justification (docs/RELEASE-GATE.md): run-to-run "
+  "noise was 0 for recall and nDCG, so 0.02 allows no lost question (one question = 0.033 recall@5) and 0.05 "
+  "about one reorder; faithfulness 0.5 sits below the baseline's value but "
   "rejects a model whose answers are mostly unsupported, given the judge's measured agreement; "
   "240 s is two 90 s generation attempts plus retrieval and judge overhead on this CPU; the answered-rate "
   "rule was added after the all-minilm candidate passed the first six rules in a subset run while "
@@ -335,8 +344,19 @@ for name, g in (("chunk 300", c300_gate), ("all-minilm", mini_gate)):
         decision.append(f"{name}: GATE {g['decision']}" + (f" ({', '.join(failed)})" if failed else ""))
     else:
         decision.append(f"{name}: " + pending("gate decision"))
-p("Decisions: " + "; ".join(decision) + ". " + pending("release decision and roll-out/undo evidence"),
+p("Decisions: " + "; ".join(decision) + ". Neither candidate is released. Chunk 300 answered more "
+  "questions (answered rate 0.30 -> 0.43, fewer validator fallbacks) but fewer of those answers were supported "
+  "(4 of 11 vs 5 of 9). all-minilm abstained falsely on 67% of answerable questions (baseline 7%) and lost "
+  "recall@5; the answered-rate rule alone let it through (0.23 >= 0.30 - 0.10) because the baseline itself answers "
+  "only 30%, so recall@5 is what blocked it. A false-abstention-rate rule would be the stronger guard.",
   bold_prefix="", size=10)
+p("Roll-out and rollback (C3/F3, eval/results/release-rollback/rollback-log.md): to show the mechanism, the failed "
+  "chunk 300 candidate was released on purpose by changing CHROMA_COLLECTION and the rahbar/release annotation "
+  "in the api pod template (k8s/overlays/ragops/api-release.yaml). kubectl rollout status showed the rolling update "
+  "(maxUnavailable 0), and the trace of the same question showed collection rahbar-c300, generation 4c5dc8ff. "
+  "kubectl rollout undo deployment/api brought back the previous ReplicaSet (784977b87b), and the next trace showed "
+  "collection rahbar, nomic-embed-text 0a109f422b47 and generation d82b1647 again, the same chunk ids as before "
+  "the release.", size=10)
 
 # ------------------------------------------------------------------ D ---
 h("6. Part D: observability and traceability")
@@ -360,8 +380,14 @@ if scan:
       f"injection ranked first for 'Are library fines or university fees waived?' and was dropped "
       f"before generation. Scanning all {scan['chunks_scanned']} live chunks flagged {scan['flagged']} "
       f"(the planted one): {len(scan['false_positives'])} false positives.", size=10)
-p("D5, root cause from the trace only: " + (d5 if d5 else pending("trace of a wrong or abstained baseline answer")),
-  size=10)
+p("D5, root cause from the trace only (eval/results/d5-root-cause.md, trace eval-20261129T063250Z-hs-3): "
+  + ("the unanswerable question about the CS4032 midterm retrieved five chunks scoring 0.699-0.715 that match only "
+     "the word 'Islamabad' (a handbook title page and annual-report event pages); four passed the 0.70 relevance "
+     "floor. The model correctly said there was no information but attached a citation to the title page both times, "
+     "so the grounding validator rejected it and the user got the generic fallback after 60 s instead of a fast "
+     "abstention. Root cause: the floor is too low for nomic on this corpus. Fix: raise it to about 0.72 (gated on "
+     "recall@5 and answered rate) or let the validator accept a cited 'no information' answer as an abstention."
+     if d5 else pending("trace of a wrong or abstained baseline answer")), size=10)
 
 # ------------------------------------------------------------------ E ---
 h("7. Part E: drift and coverage")
@@ -381,8 +407,16 @@ p("After adding 10 golden questions for the uncovered topics (E4): "
 p("Data drift (E3), batch B ingested and the suite re-run: "
   + (pending("comparison table") if not drift else
      f"recall@5 {fmt(get(base, 'component.summary.recall@5'))} -> {fmt(get(drift, 'component.summary.recall@5'))}, "
+     f"nDCG@5 {fmt(get(base, 'component.summary.ndcg@5'))} -> {fmt(get(drift, 'component.summary.ndcg@5'))}, "
      f"batch-B questions recall@5 {fmt(get(base, 'component.summary.by_hard_kind.batch_b.recall@5'))} -> "
-     f"{fmt(get(drift, 'component.summary.by_hard_kind.batch_b.recall@5'))}."), size=10)
+     f"{fmt(get(drift, 'component.summary.by_hard_kind.batch_b.recall@5'))}; faithfulness, abstention and answered "
+     f"rate unchanged; the gate passes (eval/results/drift-batch-b.md). Retrieval changed for 9 of 38 questions. "
+     "The drift the averages hide: h04 asks for the December 2026 grading split (60/40 in the new grading page). "
+     "The new page is now retrieved, but the answer still says 50/50, taken from the June handbook and the "
+     "prospectus. Those are not versions of the grading page, so archiving never marks them superseded. A newer "
+     "document can contradict an older one with a different doc_id, and only an end-to-end check on that question "
+     "shows it. h05 (campus speed limit) went from a clean abstention to a validator fallback once the new parking "
+     "rules were retrievable."), size=10)
 
 # ------------------------------------------------------------------ F ---
 h("8. Part F: Kubernetes")
@@ -399,9 +433,22 @@ table(["Object", "RAGOps responsibility"], [
 p("F2 evidence: with the same candidate result file, editing the ConfigMap changed the gate Job from "
   "Complete (GATE PASS) to Failed (GATE FAIL: answered_rate) with no image rebuild "
   "(eval/results/subset-plumbing-20261128).", size=10)
-p("F5 resources (requests / limits from measurements): "
-  + (", ".join(f"{k}: {v}" for k, v in resources.items()) if resources else pending("kubectl top samples")),
-  size=10)
+if resources:
+    comp = resources["components"]
+    table(["Component", "CPU p50 / p95 / max (m)", "Memory p95 / max (Mi)", "Request / limit"], [
+        [name, " / ".join(fmt(comp[name]["cpu_m"][k], 0) for k in ("p50", "p95", "max")),
+         " / ".join(fmt(comp[name]["memory_mi"][k], 0) for k in ("p95", "max")), rl]
+        for name, rl in (("api", "100m, 128Mi / 1, 384Mi"), ("chroma", "100m, 256Mi / 1, 768Mi"),
+                         ("redis", "50m, 64Mi / 500m, 192Mi"), ("eval-baseline", "50m, 64Mi / 500m, 256Mi"))
+        if name in comp], [1.3, 1.9, 1.6, 2.1], 8.5)
+    p(f"F5 ({resources['from'][:16]} to {resources['to'][:16]}, kubectl top every 30 s, "
+      "eval/results/resources/README.md): requests sit at about 2x measured p95 memory and limits above the "
+      "observed maximum. In-cluster use is tiny because the LLM and the embedder run in host Ollama. The real "
+      "limit is host CPU (about 60 s of generation per answer on 4 shared threads), which is why Ollama is "
+      "capped at 3 threads and the eval Jobs run one at a time. More API replicas cannot raise throughput.",
+      size=10)
+else:
+    p("F5 resources: " + pending("kubectl top samples"), size=10)
 
 # ------------------------------------------------------------ answers ---
 h("9. Short answers")
@@ -411,9 +458,10 @@ p(f"Most problems in batch B were caught by {', '.join(k for k, v in fails.items
   "instruction in b07 passes all four checks because it is well-formed, complete, current and unique. The "
   "retrieval rail catches it at query time; running the same patterns as a fifth verification check (content "
   "safety) would quarantine it at ingest.", bold_prefix="(a) ")
-p("The all-minilm candidate: module and component metrics were fine (recall@5 equal to the baseline in the "
-  "subset run) while end-to-end it abstained on 5 of 6 answerable questions; faithfulness even looked perfect "
-  "because only one answer was left to judge. A second example: the paraphrase/unrelated gap (module) hides the "
+p("The all-minilm candidate: its component metrics were close to the baseline (recall@3 0.75 vs 0.73, nDCG@5 "
+  "0.69 vs 0.73), while end-to-end it abstained falsely on 67% of answerable questions, because its similarity "
+  "scale sits below the 0.70 relevance floor calibrated for nomic. Faithfulness (0.57) and abstention "
+  "correctness (1.0) even looked better than the baseline, because refusing is always 'faithful'. A second example: the paraphrase/unrelated gap (module) hides the "
   "much smaller same-domain gap, and multi-chunk questions score lower recall than single facts.",
   bold_prefix="(b) ")
 p("We archive. A superseded version keeps its chunks with superseded = true, so it is excluded from normal "
@@ -421,8 +469,10 @@ p("We archive. A superseded version keeps its chunks with superseded = true, so 
   "still be answered through the version filter. Deleting would break rollback, those version questions and "
   "the link from old traces to their chunks (the trace still keeps the prompt).", bold_prefix="(c) ")
 p("Faithfulness: the judge is a 3B model judging the same model family; our first two judge versions marked "
-  "near-verbatim answers unsupported. We made it quote evidence and check the quote in code, and measured its "
-  "agreement with hand labels; with few grounded answers per run, one verdict moves the score by several points.",
+  "near-verbatim answers unsupported. We made it quote evidence and check the quote in code. It still agreed "
+  "with our hand labels on only 6 of 9 answers (kappa 0.31), with errors both ways: it missed a contradicted lab "
+  "rule (o05) and rejected a word-for-word fee answer (hs-1). With 9-11 judged answers per run, one verdict "
+  "moves faithfulness by about 0.1, which is why the gate uses an absolute floor, not a relative rule.",
   bold_prefix="(d) ")
 p("Incremental updates of the retrieval source. A2 published a new immutable collection per run (atomic, "
   "snapshot-isolated); the paper's update-in-place lifecycle needs per-document changes. We kept one "
@@ -453,7 +503,7 @@ for label, what in [
     ("A2", "second ingestion on the unchanged corpus: python scripts/ingest_job.py --inbox /corpus (0 embedded)"),
     ("B", "evaluation summary, all three levels: kubectl logs job/eval-baseline"),
     ("C1", "release gate failing: kubectl logs job/eval-candidate (all-minilm)"),
-    ("C2", "release gate passing: kubectl logs job/eval-candidate (chunk 300) or job/eval"),
+    ("C2", "release gate for chunk 300 (FAIL on faithfulness only): kubectl logs job/eval-candidate"),
     ("D1", "one full trace record: kubectl logs <api pod> | findstr rahbar.trace"),
     ("D2", "trace tool rebuilding the prompt: python scripts/trace.py show <trace_id>"),
     ("E", "coverage before and after the new questions: python eval/coverage.py"),

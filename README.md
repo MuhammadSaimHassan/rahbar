@@ -77,6 +77,8 @@ same rules as `eval/gate.yaml`); `eval/gate.py` exits 0 (PASS) or 1 (FAIL).
 | Release a passed candidate (rolling update, maxUnavailable 0) | set its values in `k8s/overlays/ragops/api-release.yaml`, `kubectl --context=rahbar apply -k k8s/overlays/ragops`, `kubectl --context=rahbar -n rahbar rollout status deployment/api` |
 | Reverse a bad release | `kubectl --context=rahbar -n rahbar rollout undo deployment/api`, then ask a question and `python scripts/trace.py show <id>` (previous collection and embedding version) |
 | Copy results from the PVC | `python scripts/pull_eval_results.py` |
+| Recorded outcome | gate justification `docs/RELEASE-GATE.md`; results `eval/results/cluster/`; release + undo log `eval/results/release-rollback/rollback-log.md` |
+| F5 sample resources during runs, then summarise | `powershell -File scripts/sample_resources.ps1 -Out eval/results/resources/top-samples.txt -Minutes 420`, then `python scripts/summarize_resources.py eval/results/resources/top-samples.txt --out eval/results/resources/f5-resources.json` |
 
 ### Part E: drift and coverage
 
@@ -84,8 +86,8 @@ same rules as `eval/gate.yaml`); `eval/gate.py` exits 0 (PASS) or 1 (FAIL).
 | --- | --- |
 | E1 live query log (42 queries: 28 in-domain, 14 uncovered topics) | `eval/live_queries.jsonl` |
 | E2 coverage vs the golden set (exit 1 below 85% at threshold 0.70) | `python eval/coverage.py --label before` |
-| E3 data drift: ingest Batch B, re-run the suite, compare | `python scripts/ingest_job.py --inbox /corpus-batches/batch-b`, `python eval/suite.py --label after-batch-b`, `python eval/compare_runs.py <baseline>.json <after-batch-b>.json --out eval/results/drift-batch-b.md` |
-| E4 add questions for the uncovered topics, re-check | `python eval/build_golden.py --with-e4`, then `python eval/coverage.py --label after-e4` |
+| E3 data drift: ingest Batch B, re-run the suite, compare | `python scripts/ingest_job.py --inbox /corpus-batches/batch-b`, `python scripts/run_eval_job.py k8s/eval-job.yaml --label after-batch-b` (or `python eval/suite.py --label after-batch-b`), `python eval/compare_runs.py <baseline>.json <after-batch-b>.json --out eval/results/drift-batch-b.md` |
+| E4 add questions for the uncovered topics, re-check | `python eval/build_golden.py --with-e4`, then `python eval/coverage.py --label after-e4` (measured 52.4% -> 71.4%). Rebuild with `python eval/build_golden.py` to get back the 38-question set that all recorded runs used; the 48-question set is for the next baseline |
 
 Threshold 0.70: every paraphrase pair in `eval/embedding_pairs.jsonl` scores >= 0.725 and
 every same-domain pair with a different meaning <= 0.579, so 0.70 separates "a reworded

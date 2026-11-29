@@ -1,0 +1,125 @@
+{
+  "source": "eval/results/resources/top-samples.txt",
+  "from": "2026-11-28T16:01:15Z",
+  "to": "2026-11-29T09:54:32Z",
+  "note": "per-pod kubectl top samples every ~30 s; LLM and embedding run on host Ollama, so in-cluster CPU excludes model inference",
+  "components": {
+    "api": {
+      "samples": 1252,
+      "cpu_m": {
+        "p50": 15.0,
+        "p95": 26.0,
+        "max": 255.0
+      },
+      "memory_mi": {
+        "p50": 64.0,
+        "p95": 66.0,
+        "max": 73.0
+      }
+    },
+    "api-candidate": {
+      "samples": 151,
+      "cpu_m": {
+        "p50": 18.0,
+        "p95": 29.0,
+        "max": 386.0
+      },
+      "memory_mi": {
+        "p50": 65.0,
+        "p95": 66.0,
+        "max": 66.0
+      }
+    },
+    "chroma": {
+      "samples": 408,
+      "cpu_m": {
+        "p50": 4.0,
+        "p95": 7.0,
+        "max": 57.0
+      },
+      "memory_mi": {
+        "p50": 118.0,
+        "p95": 126.0,
+        "max": 128.0
+      }
+    },
+    "eval": {
+      "samples": 117,
+      "cpu_m": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 49.0
+      },
+      "memory_mi": {
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32.0
+      }
+    },
+    "eval-baseline": {
+      "samples": 127,
+      "cpu_m": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 34.0
+      },
+      "memory_mi": {
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32.0
+      }
+    },
+    "eval-candidate": {
+      "samples": 148,
+      "cpu_m": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 56.0
+      },
+      "memory_mi": {
+        "p50": 32.0,
+        "p95": 32.0,
+        "max": 32.0
+      }
+    },
+    "lake-browser": {
+      "samples": 408,
+      "cpu_m": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 10.0
+      },
+      "memory_mi": {
+        "p50": 3.0,
+        "p95": 3.0,
+        "max": 3.0
+      }
+    },
+    "redis": {
+      "samples": 408,
+      "cpu_m": {
+        "p50": 31.0,
+        "p95": 60.0,
+        "max": 91.0
+      },
+      "memory_mi": {
+        "p50": 8.0,
+        "p95": 9.0,
+        "max": 16.0
+      }
+    },
+    "ui": {
+      "samples": 408,
+      "cpu_m": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 2.0
+      },
+      "memory_mi": {
+        "p50": 2.0,
+        "p95": 3.0,
+        "max": 6.0
+      }
+    }
+  }
+}
