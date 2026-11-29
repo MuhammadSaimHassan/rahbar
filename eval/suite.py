@@ -103,7 +103,9 @@ class Embedder:
 
     def __call__(self, texts: list[str], kind: str = "search_query") -> list[list[float]]:
         prefix = f"{kind}: " if self.nomic else ""
-        reply = self.client.post("/api/embed", json={"model": self.model, "truncate": False,
+        # Same truncation policy as the indexer/API: nomic (8k context) must never be
+        # truncated silently; all-minilm (256 tokens) is deployed with EMBED_TRUNCATE=true.
+        reply = self.client.post("/api/embed", json={"model": self.model, "truncate": not self.nomic,
                                                      "input": [prefix + t for t in texts]})
         reply.raise_for_status()
         return reply.json()["embeddings"]
@@ -219,7 +221,8 @@ def judge(client: httpx.Client, model: str, answer: str, context: list[str], see
     for limit in (1000, 2000):  # retry once if the JSON was cut off by the length cap
         reply = client.post("/api/chat", json={
             "model": model, "stream": False, "format": JUDGE_SCHEMA,
-            "options": {"temperature": 0, "seed": seed, "num_ctx": 8192, "num_predict": limit},
+            "options": {"temperature": 0, "seed": seed, "num_ctx": 8192, "num_predict": limit,
+                        "num_thread": 3},
             "messages": [{"role": "system", "content": JUDGE_PROMPT}, {"role": "user", "content": user}],
         })
         reply.raise_for_status()

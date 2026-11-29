@@ -88,6 +88,7 @@ class Trace:
             "model": {"provider": settings.llm_provider, "name": settings.llm_model,
                       "version": model_version(settings, settings.llm_model),
                       "parameters": {"temperature": settings.temperature, "seed": settings.seed,
+                                     "num_thread": settings.llm_num_thread or "default",
                                      "timeout_s": settings.generation_timeout,
                                      "format": "json-schema:Answer"}},
             "generation": {"attempts": 0, "errors": []},

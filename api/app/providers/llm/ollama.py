@@ -20,6 +20,8 @@ class OllamaProvider:
         settings = self.settings
         options: dict[str, float | bool | int] = {"temperature": settings.temperature,
                                                   "seed": settings.seed}
+        if settings.llm_num_thread > 0:
+            options["num_thread"] = settings.llm_num_thread
         if settings.ollama_use_mmap:
             options["use_mmap"] = True
         response = httpx.post(

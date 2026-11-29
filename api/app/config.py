@@ -44,6 +44,9 @@ class Settings:
     ollama_use_mmap: bool = False
     temperature: float = 0.2
     seed: int = 42                   # LLM_SEED: fixed sampling seed (Part B stochasticity)
+    # LLM_NUM_THREAD: CPU threads for host Ollama generation (0 = Ollama's default). On a
+    # 4-thread laptop, 3 leaves one for the minikube node (a starved node dropped DNS).
+    llm_num_thread: int = 0
     llm_model: str = "llama3.2:3b"
     ollama_url: str = "http://host.minikube.internal:11434"
     hosted_base_url: str = ""        # e.g. an OpenAI-compatible endpoint
@@ -72,6 +75,7 @@ def get_settings() -> Settings:
         ollama_use_mmap=os.environ.get("OLLAMA_USE_MMAP", "false").lower() == "true",
         temperature=_float("TEMPERATURE", 0.2),
         seed=_int("LLM_SEED", 42),
+        llm_num_thread=_int("LLM_NUM_THREAD", 0),
         llm_model=os.environ.get("LLM_MODEL", "llama3.2:3b"),
         ollama_url=os.environ.get("OLLAMA_URL", "http://host.minikube.internal:11434"),
         hosted_base_url=os.environ.get("HOSTED_BASE_URL", ""),
